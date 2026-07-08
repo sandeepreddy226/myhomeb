@@ -1,4 +1,13 @@
-<?php include 'includes/header.php' ?>
+<?php 
+// donate.php - Donation Page with Razorpay Integration
+
+// Define ROOT_PATH
+define('ROOT_PATH', true);
+
+// Include header
+include 'includes/header.php';
+?>
+
 <section class="checkout-wrapper">
     <div class="checkout-container">
 
@@ -14,7 +23,7 @@
             </p>
 
             <div class="product-image-box">
-                <img src="assets\images\about\d.png" alt="Support My Home Organization">
+                <img src="assets/images/about/d.png" alt="Support My Home Organization">
             </div>
         </div>
 
@@ -22,13 +31,12 @@
             <div class="payment-card">
 
                 <div class="card-content">
-
                     <h2 class="card-title">Payment Details</h2>
-
                     <div class="accent-line"></div>
 
-                    <form id="svma-donation-form">
+                    <div id="payment-status" style="display: none;"></div>
 
+                    <form id="donation-form">
                         <div class="form-row">
                             <label>Amount (Rs.) *</label>
                             <input type="number" id="amount" placeholder="Enter amount" required min="1" step="1">
@@ -49,32 +57,149 @@
                             <input type="text" id="name" placeholder="Enter your name" required>
                         </div>
 
+                        <button type="submit" id="donate-btn" class="pay-submit-btn" style="width: 100%; margin-top: 10px;">
+                            <i class="fas fa-hand-holding-heart"></i> Donate Now
+                        </button>
                     </form>
-
                 </div>
 
                 <div class="card-footer">
-
                     <div class="trust-icons">
-
-                        <img src="assets/images/logos/r.jpg">
-
+                        <img src="assets/images/logos/r.jpg" alt="Razorpay" style="height: 30px;">
+                        <img src="assets/images/logos/visa.png" alt="Visa" style="height: 20px;">
+                        <img src="assets/images/logos/mastercard.png" alt="Mastercard" style="height: 20px;">
+                        <img src="assets/images/logos/upi.png" alt="UPI" style="height: 20px;">
                     </div>
-
-                    <button type="submit" form="svma-donation-form" class="pay-submit-btn btn-primary">
-
-                        Donate Now
-                        <i class="fas fa-arrow-right"></i>
-
-                    </button>
-
                 </div>
 
             </div>
         </div>
-
     </div>
 </section>
+
+<!-- Razorpay Checkout Script -->
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+document.getElementById('donation-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    // Get form data
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const amount = document.getElementById('amount').value.trim();
+    
+    // Validate
+    if (!name || !email || !phone || !amount) {
+        alert('Please fill all fields');
+        return;
+    }
+    
+    if (parseInt(amount) < 1) {
+        alert('Minimum donation amount is ₹1');
+        return;
+    }
+    
+    // Show loading
+    const btn = document.getElementById('donate-btn');
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+    btn.disabled = true;
+    
+    // Create order via AJAX
+    fetch('create-order.php', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/x-www-form-urlencoded',
+        },
+        body: new URLSearchParams({
+            name: name,
+            email: email,
+            phone: phone,
+            amount: amount
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            // Open Razorpay Checkout
+            var options = {
+                "key": data.key,
+                "amount": data.amount,
+                "currency": "INR",
+                "name": "My Home Organization",
+                "description": "Donation",
+                "image": "assets/images/fav.png",
+                "order_id": data.order_id,
+                "handler": function (response) {
+                    // Payment successful - verify
+                    verifyPayment(response);
+                },
+                "prefill": {
+                    "name": data.name,
+                    "email": data.email,
+                    "contact": data.phone
+                },
+                "notes": {
+                    "address": "My Home Organization Donation"
+                },
+                "theme": {
+                    "color": "#0e913d"
+                },
+                "modal": {
+                    "ondismiss": function() {
+                        btn.innerHTML = '<i class="fas fa-hand-holding-heart"></i> Donate Now';
+                        btn.disabled = false;
+                    }
+                }
+            };
+            
+            var rzp = new Razorpay(options);
+            rzp.open();
+            
+        } else {
+            alert(data.message || 'Failed to create order');
+            btn.innerHTML = '<i class="fas fa-hand-holding-heart"></i> Donate Now';
+            btn.disabled = false;
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        alert('Something went wrong. Please try again.');
+        btn.innerHTML = '<i class="fas fa-hand-holding-heart"></i> Donate Now';
+        btn.disabled = false;
+    });
+});
+
+// Verify payment
+function verifyPayment(response) {
+    const btn = document.getElementById('donate-btn');
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Verifying...';
+    btn.disabled = true;
+    
+    // Create a form to submit payment verification
+    const form = document.createElement('form');
+    form.method = 'POST';
+    form.action = 'verify-payment.php';
+    
+    // Add payment details
+    const fields = {
+        'razorpay_payment_id': response.razorpay_payment_id,
+        'razorpay_order_id': response.razorpay_order_id,
+        'razorpay_signature': response.razorpay_signature
+    };
+    
+    for (const [key, value] of Object.entries(fields)) {
+        const input = document.createElement('input');
+        input.type = 'hidden';
+        input.name = key;
+        input.value = value;
+        form.appendChild(input);
+    }
+    
+    document.body.appendChild(form);
+    form.submit();
+}
+</script>
 
 <style>
     .checkout-wrapper {
@@ -85,6 +210,7 @@
         position: relative;
         background-color: #ffffff;
         overflow: hidden;
+        padding: 40px 0;
     }
 
     .checkout-wrapper::after {
@@ -106,7 +232,8 @@
         display: flex;
         position: relative;
         z-index: 2;
-        padding: 60px 0;
+        padding: 20px 0;
+        gap: 40px;
     }
 
     .product-details {
@@ -130,7 +257,7 @@
 
     .product-info {
         color: #666;
-        line-height: 1.6;
+        line-height: 1.8;
         font-size: 16px;
         margin-bottom: 30px;
         max-width: 600px;
@@ -158,7 +285,7 @@
     .payment-card {
         background: #fff;
         width: 100%;
-        border-radius: 4px;
+        border-radius: 12px;
         box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
         overflow: hidden;
     }
@@ -178,68 +305,89 @@
         display: flex;
         align-items: center;
         margin-bottom: 20px;
+        gap: 15px;
     }
 
     .form-row label {
         flex: 0 0 130px;
         font-size: 14px;
         color: #555;
+        font-weight: 500;
     }
 
     .form-row input {
         flex: 1;
         border: 1px solid #eeeeee;
-        border-radius: 2px;
-        padding: 10px 12px;
+        border-radius: 8px;
+        padding: 12px 15px;
         font-size: 14px;
-        background: #fff;
+        background: #f9f9f9;
         outline: none;
+        transition: all 0.3s;
     }
 
     .form-row input:focus {
         border-color: #0e913d;
+        background: #ffffff;
+        box-shadow: 0 0 0 3px rgba(14, 145, 61, 0.1);
     }
 
     .card-footer {
         display: flex;
-        background: #fdfdfd;
         align-items: center;
-        border-top: 1px solid #f5f5f5;
+        padding: 15px 40px;
+        background: #f9f9f9;
+        border-top: 1px solid #f0f0f0;
     }
 
     .trust-icons {
-        flex: 1.2;
-        padding: 0 20px;
+        flex: 1;
         display: flex;
-        gap: 12px;
+        gap: 15px;
         align-items: center;
     }
 
     .trust-icons img {
-        height: 16px;
-        filter: grayscale(1);
-        opacity: 0.6;
+        height: 30px;
+        object-fit: contain;
     }
 
     .pay-submit-btn {
-        flex: 1;
         background: #0e913d !important;
         border: none;
         color: #fff;
-        padding: 14px 10px;
+        padding: 14px 30px;
         font-size: 16px;
         font-weight: 600;
         cursor: pointer;
-        display: flex;
+        border-radius: 8px;
+        display: inline-flex;
         align-items: center;
-        justify-content: center;
         gap: 10px;
+        transition: all 0.3s;
+        width: 100%;
+        justify-content: center;
+    }
+
+    .pay-submit-btn:hover:not(:disabled) {
+        background: #0a7a32 !important;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(14, 145, 61, 0.3);
+    }
+
+    .pay-submit-btn:disabled {
+        opacity: 0.7;
+        cursor: not-allowed;
+    }
+
+    .pay-submit-btn i {
+        font-size: 18px;
     }
 
     @media (max-width: 991px) {
-
         .checkout-container {
             flex-direction: column;
+            padding: 30px 0;
         }
 
         .checkout-wrapper::after {
@@ -248,18 +396,28 @@
 
         .product-details {
             padding-right: 0;
-            margin-bottom: 40px;
+            margin-bottom: 30px;
         }
 
         .payment-card-wrapper {
             min-width: 100%;
         }
 
+        .form-row {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        .form-row label {
+            flex: auto;
+            margin-bottom: 5px;
+        }
     }
 
-    input[type=number] {
-        color: #000;
-        background-color: #FFFFFF2E;
+    input[type=number]::-webkit-inner-spin-button,
+    input[type=number]::-webkit-outer-spin-button {
+        opacity: 1;
     }
 </style>
-<?php include 'includes/footer.php' ?>
+
+<?php include 'includes/footer.php'; ?>

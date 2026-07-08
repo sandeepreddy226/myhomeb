@@ -102,7 +102,27 @@ $is_settings = strpos($current_route, '/modules/settings/') !== false;
                     <span class="admin-sidebar-link-text">Testimonials</span>
                 </a>
             </li>
+<!-- In admin/includes/sidebar.php or wherever your sidebar is -->
 
+<li class="admin-sidebar-item">
+    <a href="<?php echo ADMIN_URL; ?>modules/donations/list.php"
+        class="admin-sidebar-link <?php echo $is_donations ? 'active' : ''; ?>"
+        title="Donations">
+        <div class="admin-sidebar-link-icon">
+            <i class="fas fa-hand-holding-heart"></i>
+            <?php
+            try {
+                $new_donations = $pdo->query("SELECT COUNT(*) FROM donations WHERE is_read = 0")->fetchColumn();
+                if ($new_donations > 0):
+                    ?>
+                    <span class="admin-sidebar-badge"><?php echo $new_donations; ?></span>
+                <?php endif;
+            } catch (Exception $e) {
+            } ?>
+        </div>
+        <span class="admin-sidebar-link-text">Donations</span>
+    </a>
+</li>
             <li class="admin-sidebar-item">
                 <a href="<?php echo ADMIN_URL; ?>modules/contacts/list.php"
                     class="admin-sidebar-link <?php echo $is_contacts ? 'active' : ''; ?>"
