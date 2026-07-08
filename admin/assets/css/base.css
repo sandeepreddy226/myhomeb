@@ -1,0 +1,145 @@
+/* ============================================
+   ADMIN BASE STYLES
+   ============================================ */
+
+:root {
+    --admin-sidebar-width: 258px;
+    --admin-sidebar-collapsed-width: 86px;
+    --admin-navbar-height: 74px;
+    --admin-radius-xl: 28px;
+    --admin-radius-lg: 22px;
+    --admin-radius-md: 18px;
+    --admin-radius-sm: 14px;
+    --admin-bg: #f4f1eb;
+    --admin-surface: rgba(255, 255, 255, 0.88);
+    --admin-surface-strong: #ffffff;
+    --admin-border: rgba(203, 213, 225, 0.9);
+    --admin-border-strong: rgba(148, 163, 184, 0.28);
+    --admin-text: #14213d;
+    --admin-muted: #64748b;
+    --admin-accent: #0f766e;
+    --admin-accent-strong: #134e4a;
+    --admin-accent-soft: rgba(15, 118, 110, 0.12);
+    --admin-warm: #f59e0b;
+    --admin-danger: #dc2626;
+    --admin-success: #059669;
+    --admin-shadow: 0 24px 60px rgba(15, 23, 42, 0.08);
+    --admin-shadow-soft: 0 12px 30px rgba(15, 23, 42, 0.05);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Segoe UI", "Trebuchet MS", "Helvetica Neue", Arial, sans-serif;
+    background:
+        radial-gradient(circle at top left, rgba(13, 148, 136, 0.14), transparent 30%),
+        radial-gradient(circle at right, rgba(245, 158, 11, 0.10), transparent 28%),
+        linear-gradient(180deg, #f8fafc 0%, #f4f1eb 100%);
+    color: var(--admin-text);
+    line-height: 1.5;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+a {
+    transition: all 0.2s ease;
+}
+
+.admin-main-wrapper {
+    margin-left: var(--admin-sidebar-width);
+    padding-top: calc(var(--admin-navbar-height) + 18px);
+    min-height: 100vh;
+    transition: margin-left 0.3s ease, padding 0.3s ease;
+}
+
+body.admin-sidebar-collapsed .admin-main-wrapper {
+    margin-left: var(--admin-sidebar-collapsed-width);
+}
+
+.admin-main-content {
+    padding: 20px 24px 30px;
+    min-height: calc(100vh - var(--admin-navbar-height));
+}
+
+.table-responsive {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.admin-search-hidden {
+    display: none !important;
+}
+
+/* Sidebar overlay */
+.admin-sidebar-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.48);
+    backdrop-filter: blur(4px);
+    z-index: 1090;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+.admin-sidebar-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(226, 232, 240, 0.7);
+    border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(100, 116, 139, 0.45);
+    border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(51, 65, 85, 0.6);
+}
+
+/* Utility Classes */
+.text-truncate {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Responsive */
+@media (max-width: 991px) {
+    .admin-main-wrapper {
+        margin-left: 0 !important;
+        padding-top: calc(var(--admin-navbar-height) + 86px);
+    }
+
+    .admin-main-content {
+        padding: 16px 14px 20px;
+    }
+}
+
+@media (max-width: 767px) {
+    .admin-main-wrapper {
+        padding-top: calc(var(--admin-navbar-height) + 84px);
+    }
+
+    .admin-main-content {
+        padding: 14px 12px 18px;
+    }
+}

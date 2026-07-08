@@ -1,0 +1,132 @@
+/* Scope styling to this specific container to avoid messing up your other site styles */
+.expert-contact-section {
+    max-width: 1200px;
+    margin: 40px auto;
+    display: flex;
+    gap: 20px;
+    font-family: var(--helpest-font);
+    align-items: stretch;
+}
+
+.expert-contact-section * {
+    box-sizing: border-box;
+}
+
+/* Common Header Style */
+.expert-card-header {
+    background-color: var(--helpest-black);
+    color: var(--helpest-white);
+    text-align: center;
+    padding: 18px;
+    font-size: 22px;
+    font-weight: 600;
+    font-family: var(--helpest-font-two);
+}
+
+/* --- LEFT SIDE: INFO BOXES --- */
+.expert-info-side {
+    flex: 1;
+    background-color: #ffffff;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    border: 1px solid #eee;
+}
+
+.expert-info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+
+.expert-info-box {
+    padding: 45px 20px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* THE CROSS BORDER LOGIC */
+.expert-info-box:nth-child(odd) {
+    border-right: 1px solid #e5e5e5;
+}
+.expert-info-box:nth-child(-n+2) {
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.expert-info-box i {
+    font-size: 30px;
+    color: var(--helpest-base);
+    margin-bottom: 15px;
+}
+
+.expert-info-box h3 {
+    font-size: 19px;
+    color: var(--helpest-black);
+    margin-bottom: 8px;
+    font-weight: 600;
+    font-family: var(--helpest-font-two);
+}
+
+.expert-info-box p {
+    font-size: 14px;
+    color: #555;
+    line-height: 1.5;
+    margin: 0;
+}
+
+/* --- RIGHT SIDE: FORM --- */
+.expert-form-side {
+    flex: 1;
+    background-color: #f1f9fb; /* Using theme extra color */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    border: 1px solid #ddd;
+}
+
+.expert-form-padding {
+    padding: 30px;
+}
+
+.expert-form-row {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.expert-input-group {
+    position: relative;
+    flex: 1;
+}
+
+.expert-input-group input, 
+.expert-input-group textarea {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #ccc;
+    border-radius: 3px;
+    font-size: 14px;
+    outline: none;
+    background-color: #ffffff;
+    font-family: var(--helpest-font);
+}
+
+.expert-input-group textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 900px) {
+    .expert-contact-section {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 500px) {
+    .expert-info-grid {
+        grid-template-columns: 1fr;
+    }
+    .expert-info-box:nth-child(odd) { border-right: none; }
+    .expert-info-box { border-bottom: 1px solid #e5e5e5; }
+    .expert-info-box:last-child { border-bottom: none; }
+    .expert-form-row { flex-direction: column; }
+}
