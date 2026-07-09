@@ -66,9 +66,9 @@ include 'includes/header.php';
                 <div class="card-footer">
                     <div class="trust-icons">
                         <img src="assets/images/logos/r.jpg" alt="Razorpay" style="height: 30px;">
-                        <img src="assets/images/logos/visa.png" alt="Visa" style="height: 20px;">
-                        <img src="assets/images/logos/mastercard.png" alt="Mastercard" style="height: 20px;">
-                        <img src="assets/images/logos/upi.png" alt="UPI" style="height: 20px;">
+                        <img src="assets/images/logos/v.png" alt="Visa" style="height: 20px;">
+                        <img src="assets/images/logos/m.png" alt="Mastercard" style="height: 20px;">
+                        <img src="assets/images/logos/u.jpg" alt="UPI" style="height: 20px;">
                     </div>
                 </div>
 
