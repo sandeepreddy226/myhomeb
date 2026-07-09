@@ -3,11 +3,10 @@ include 'includes/header.php';
 require_once 'includes/frontend-data.php';
 
 $perPage = 6;
-$page = mh_page();
-$totalActivities = mh_count_rows('activities', 'status = 1');
-$totalPages = max(1, (int) ceil($totalActivities / $perPage));
-$page = min($page, $totalPages);
-$offset = ($page - 1) * $perPage;
+$pagination = mh_paginate(mh_count_rows('activities', 'status = 1'), $perPage);
+$page = $pagination['page'];
+$totalPages = $pagination['total_pages'];
+$offset = $pagination['offset'];
 $activities = mh_fetch_all(
     "SELECT * FROM activities WHERE status = 1 ORDER BY sort_order ASC, created_at DESC LIMIT {$perPage} OFFSET {$offset}"
 );
@@ -32,7 +31,7 @@ $activities = mh_fetch_all(
 <!--Page Header End-->
 
 <!--Activities Page Start-->
-<section class="causes-one causes-page" style="padding-bottom: 90px;">
+<section class="causes-one causes-page listing-page">
     <div class="container">
         <div class="row">
             <?php if (empty($activities)): ?>
@@ -65,7 +64,7 @@ $activities = mh_fetch_all(
                                 <a href="<?php echo mh_esc($detailUrl); ?>"><?php echo mh_esc($activity['activity_title']); ?></a>
                             </h3>
                             <p class="causes-one__text">
-                                <?php echo mh_esc(mh_excerpt($activity['short_description'] ?: $activity['description'])); ?>
+                                <?php echo mh_esc(mh_excerpt($activity['short_description'] ?? '')); ?>
                             </p>
                         </div>
                     </div>

@@ -6,49 +6,251 @@ USE `myhome_db`;
 CREATE TABLE IF NOT EXISTS `admins` (
   `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT,
   `username` varchar(191) NOT NULL,
-  `password` varchar(191) NOT NULL,
+  `password` varchar(255) NOT NULL,
+  `full_name` varchar(191) DEFAULT NULL,
+  `email` varchar(191) DEFAULT NULL,
+  `role` enum('super_admin','admin','editor') NOT NULL DEFAULT 'admin',
+  `reset_token` varchar(255) DEFAULT NULL,
+  `reset_token_expiry` datetime DEFAULT NULL,
+  `last_login` datetime DEFAULT NULL,
+  `is_active` tinyint(1) NOT NULL DEFAULT '1',
   `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`),
   UNIQUE KEY `uniq_admin_username` (`username`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
-INSERT IGNORE INTO `admins` (`id`,`username`,`password`,`created_at`) VALUES (1, 'admin@gmail.com', '123456', '2026-03-09 14:12:31');
+INSERT IGNORE INTO `admins` (`id`, `username`, `password`, `full_name`, `email`, `role`, `is_active`, `created_at`) VALUES
+  (1, 'admin@gmail.com', '123456', 'Site Administrator', 'admin@gmail.com', 'super_admin', 1, '2026-03-09 14:12:31');
 
 -- banners
 CREATE TABLE IF NOT EXISTS `banners` (
   `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT,
   `title` varchar(255) NOT NULL,
+  `sub_title` varchar(255) DEFAULT NULL,
   `caption` text,
   `button_text` varchar(100) DEFAULT NULL,
   `button_url` varchar(255) DEFAULT NULL,
   `image` varchar(255) DEFAULT NULL,
   `is_active` tinyint(1) NOT NULL DEFAULT '1',
   `sort_order` int(11) NOT NULL DEFAULT '0',
+  `created_by` int(10) UNSIGNED DEFAULT NULL,
   `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `updated_at` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`),
   KEY `idx_banners_sort_active` (`sort_order`, `is_active`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
-INSERT IGNORE INTO `banners` (`id`, `title`, `caption`, `button_text`, `button_url`, `image`, `is_active`, `sort_order`, `created_at`) VALUES
-  (1, 'Trusted Manpower, Security & Facility Services', 'BHCR delivers trained manpower, housekeeping, sanitation, and security support for hospitals, government institutions, and private organizations.', 'Explore Services', '#services', NULL, 1, 1, '2026-03-09 14:15:00');
+INSERT IGNORE INTO `banners` (`id`, `title`, `sub_title`, `caption`, `button_text`, `button_url`, `image`, `is_active`, `sort_order`, `created_at`) VALUES
+  (1, 'Together We Build Hope', 'People Helping People', 'Join us in supporting children, caring for the elderly, providing nutritious meals, and creating brighter futures through education, compassion, and community service.', 'Donate Now', 'donate.php', NULL, 1, 1, '2026-03-09 14:15:00');
 
 -- gallery images
 CREATE TABLE IF NOT EXISTS `gallery_images` (
   `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT,
   `image_path` varchar(255) NOT NULL,
+  `title` varchar(255) DEFAULT NULL,
+  `description` text,
+  `category` varchar(100) DEFAULT NULL,
+  `show_on_home` tinyint(1) NOT NULL DEFAULT '0',
+  `sort_order` int(11) NOT NULL DEFAULT '0',
+  `created_by` int(10) UNSIGNED DEFAULT NULL,
   `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `updated_at` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-  PRIMARY KEY (`id`)
+  PRIMARY KEY (`id`),
+  KEY `idx_gallery_home_sort` (`show_on_home`, `sort_order`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
-INSERT IGNORE INTO `gallery_images` (`id`, `image_path`, `created_at`) VALUES
-  (1, 'assets/images/gallery/1.png', NOW()),
-  (2, 'assets/images/gallery/2.png', NOW()),
-  (3, 'assets/images/gallery/3.png', NOW()),
-  (4, 'assets/images/gallery/4.png', NOW()),
-  (5, 'assets/images/gallery/5.png', NOW()),
-  (6, 'assets/images/gallery/6.png', NOW());
+INSERT IGNORE INTO `gallery_images` (`id`, `image_path`, `show_on_home`, `sort_order`, `created_at`) VALUES
+  (1, 'assets/images/gallery/1.png', 1, 1, NOW()),
+  (2, 'assets/images/gallery/2.png', 1, 2, NOW()),
+  (3, 'assets/images/gallery/3.png', 1, 3, NOW()),
+  (4, 'assets/images/gallery/4.png', 1, 4, NOW()),
+  (5, 'assets/images/gallery/5.png', 1, 5, NOW()),
+  (6, 'assets/images/gallery/6.png', 1, 6, NOW());
+
+-- events
+CREATE TABLE IF NOT EXISTS `events` (
+  `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT,
+  `event_title` varchar(255) NOT NULL,
+  `event_category` varchar(191) NOT NULL,
+  `short_description` text,
+  `description` longtext,
+  `image` varchar(255) DEFAULT NULL,
+  `event_date` datetime DEFAULT NULL,
+  `event_time` varchar(100) DEFAULT NULL,
+  `location` varchar(255) DEFAULT NULL,
+  `venue` varchar(255) DEFAULT NULL,
+  `organizer` varchar(191) DEFAULT NULL,
+  `contact_email` varchar(191) DEFAULT NULL,
+  `contact_phone` varchar(50) DEFAULT NULL,
+  `registration_link` varchar(255) DEFAULT NULL,
+  `is_featured` tinyint(1) NOT NULL DEFAULT '0',
+  `status` tinyint(1) NOT NULL DEFAULT '1',
+  `sort_order` int(11) NOT NULL DEFAULT '0',
+  `created_by` int(10) UNSIGNED DEFAULT NULL,
+  `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  KEY `idx_events_status_featured` (`status`, `is_featured`),
+  KEY `idx_events_sort_date` (`sort_order`, `event_date`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+INSERT IGNORE INTO `events` (
+  `id`, `event_title`, `event_category`, `short_description`, `description`, `image`,
+  `event_date`, `is_featured`, `status`, `sort_order`, `created_at`
+) VALUES
+  (
+    1,
+    'Community Blood Donation Camp',
+    'Blood Donation',
+    'Join us for a blood donation drive to support hospitals and emergency patients.',
+    'Date: Jul 25, 2026\nTime: 10:00 AM - 6:00 PM\nLocation: City Hospital, Secunderabad\nVenue: Hospital Auditorium\nOrganizer: My Home Organization & City Hospital\nEmail: blood@myhome.org\nPhone: +91 90000 00002',
+    NULL,
+    '2026-07-25 10:00:00',
+    1,
+    1,
+    1,
+    NOW()
+  ),
+  (
+    2,
+    'Free Medical Camp',
+    'Health Camp',
+    'Free health check-ups, medicines, and consultations for underserved communities.',
+    'Our medical camp provides basic health screening, doctor consultations, and essential medicines for families in need.',
+    NULL,
+    '2026-08-10 09:00:00',
+    1,
+    1,
+    2,
+    NOW()
+  );
+
+-- activities
+CREATE TABLE IF NOT EXISTS `activities` (
+  `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT,
+  `activity_title` varchar(255) NOT NULL,
+  `activity_category` varchar(191) NOT NULL,
+  `short_description` text,
+  `description` longtext,
+  `image` varchar(255) DEFAULT NULL,
+  `start_date` date DEFAULT NULL,
+  `end_date` date DEFAULT NULL,
+  `location` varchar(255) DEFAULT NULL,
+  `impact_number` varchar(100) DEFAULT NULL,
+  `impact_label` varchar(191) DEFAULT NULL,
+  `is_featured` tinyint(1) NOT NULL DEFAULT '0',
+  `status` tinyint(1) NOT NULL DEFAULT '1',
+  `sort_order` int(11) NOT NULL DEFAULT '0',
+  `created_by` int(10) UNSIGNED DEFAULT NULL,
+  `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  KEY `idx_activities_status_featured` (`status`, `is_featured`),
+  KEY `idx_activities_sort_created` (`sort_order`, `created_at`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+INSERT IGNORE INTO `activities` (
+  `id`, `activity_title`, `activity_category`, `short_description`, `description`, `image`,
+  `is_featured`, `status`, `sort_order`, `created_at`
+) VALUES
+  (
+    1,
+    'Children\'s Education Support',
+    'Education',
+    'Providing school supplies, uniforms, books, and educational support to underprivileged children.',
+    'We support children with learning materials, school fees assistance, and mentoring to help them continue their education with dignity.',
+    NULL,
+    1,
+    1,
+    1,
+    NOW()
+  ),
+  (
+    2,
+    'Food Distribution Program',
+    'Food Security',
+    'Serving nutritious meals and essential groceries to homeless individuals and needy families.',
+    'Our volunteers distribute meals and grocery kits to families and elderly individuals who struggle to meet daily food needs.',
+    NULL,
+    1,
+    1,
+    2,
+    NOW()
+  ),
+  (
+    3,
+    'Elderly Care Initiative',
+    'Elderly Care',
+    'Providing food, clothing, daily essentials, and compassionate care for elderly people.',
+    'We visit old-age homes and vulnerable seniors in the community with food, clothing, hygiene kits, and emotional support.',
+    NULL,
+    1,
+    1,
+    3,
+    NOW()
+  );
+
+-- testimonials
+CREATE TABLE IF NOT EXISTS `testimonials` (
+  `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT,
+  `name` varchar(191) NOT NULL,
+  `designation` varchar(191) DEFAULT NULL,
+  `image` varchar(255) DEFAULT NULL,
+  `testimonial_text` text NOT NULL,
+  `rating` tinyint(1) NOT NULL DEFAULT '5',
+  `is_active` tinyint(1) NOT NULL DEFAULT '1',
+  `sort_order` int(11) NOT NULL DEFAULT '0',
+  `created_by` int(10) UNSIGNED DEFAULT NULL,
+  `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  KEY `idx_testimonials_active_sort` (`is_active`, `sort_order`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+INSERT IGNORE INTO `testimonials` (
+  `id`, `name`, `designation`, `testimonial_text`, `rating`, `is_active`, `sort_order`, `created_at`
+) VALUES
+  (
+    1,
+    'Community Volunteer',
+    'Local Supporter',
+    'My Home Organization genuinely cares for people in need. Their support for children and elderly families has made a real difference in our community.',
+    5,
+    1,
+    1,
+    NOW()
+  ),
+  (
+    2,
+    'Healthcare Partner',
+    'Hospital Coordinator',
+    'The team is compassionate, organized, and committed. Their health camps and donation drives are always conducted with professionalism and heart.',
+    5,
+    1,
+    2,
+    NOW()
+  );
+
+-- donations
+CREATE TABLE IF NOT EXISTS `donations` (
+  `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT,
+  `name` varchar(191) NOT NULL,
+  `email` varchar(191) NOT NULL,
+  `phone` varchar(50) DEFAULT NULL,
+  `amount` decimal(10,2) NOT NULL DEFAULT '0.00',
+  `razorpay_order_id` varchar(191) DEFAULT NULL,
+  `razorpay_payment_id` varchar(191) DEFAULT NULL,
+  `razorpay_signature` varchar(255) DEFAULT NULL,
+  `status` enum('pending','success','failed') NOT NULL DEFAULT 'pending',
+  `is_read` tinyint(1) NOT NULL DEFAULT '0',
+  `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  KEY `idx_donations_status` (`status`),
+  KEY `idx_donations_is_read` (`is_read`),
+  KEY `idx_donations_created_at` (`created_at`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- categories
 CREATE TABLE IF NOT EXISTS `categories` (
@@ -92,13 +294,6 @@ CREATE TABLE IF NOT EXISTS `job_postings` (
   KEY `idx_job_postings_status` (`status`),
   KEY `idx_job_postings_category` (`job_category`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-
-ALTER TABLE `job_postings`
-  ADD COLUMN IF NOT EXISTS `salary_range` varchar(191) DEFAULT NULL AFTER `job_type`,
-  ADD COLUMN IF NOT EXISTS `experience_level` varchar(191) DEFAULT NULL AFTER `salary_range`,
-  ADD COLUMN IF NOT EXISTS `education_level` varchar(191) DEFAULT NULL AFTER `experience_level`,
-  ADD COLUMN IF NOT EXISTS `vacancy_count` int(10) UNSIGNED DEFAULT NULL AFTER `education_level`,
-  ADD COLUMN IF NOT EXISTS `application_deadline` date DEFAULT NULL AFTER `vacancy_count`;
 
 INSERT IGNORE INTO `job_postings` (
   `jobs_posting`, `job_title`, `job_category`, `location`, `job_type`, `salary_range`,
@@ -203,7 +398,8 @@ CREATE TABLE IF NOT EXISTS `site_settings` (
   `site_logo` varchar(255) DEFAULT NULL,
   `favicon` varchar(255) DEFAULT NULL,
   `footer_logo` varchar(255) DEFAULT NULL,
-  `site_name` varchar(191) NOT NULL DEFAULT 'My Website',
+  `site_name` varchar(191) NOT NULL DEFAULT 'My Home Organization',
+  `site_tagline` varchar(255) DEFAULT NULL,
   `site_description` text,
   `email` varchar(191) DEFAULT NULL,
   `phone` varchar(50) DEFAULT NULL,
@@ -224,25 +420,19 @@ CREATE TABLE IF NOT EXISTS `site_settings` (
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
-ALTER TABLE `site_settings`
-  ADD COLUMN IF NOT EXISTS `google_map_link` text AFTER `address`;
-
 INSERT IGNORE INTO `site_settings` (
   `id`, `site_name`, `site_description`, `email`, `phone`, `address`, `google_map_link`,
-  `facebook`, `instagram`, `linkedin`, `meta_title`, `meta_description`, `meta_keywords`, `created_at`
+  `meta_title`, `meta_description`, `meta_keywords`, `created_at`
 ) VALUES (
   1,
-  'Bharathi Human Capital Resources',
-  'BHCR provides manpower, security, housekeeping, sanitation, and hospital facility support services for public and private organizations.',
-  'info@bhcr.in',
-  '+91 90000 00000',
-  'Mahbubnagar, Telangana, India',
-  'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d22247.213557505416!2d77.98231929279098!3d16.735329389099714!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bca2603faaea475%3A0xc6e3676d440af165!2sMahbubnagar%2C%20Telangana!5e0!3m2!1sen!2sin!4v1765814104248!5m2!1sen!2sin',
-  'https://www.facebook.com/',
-  'https://www.instagram.com/',
-  'https://www.linkedin.com/',
-  'BHCR | Manpower, Security & Facility Services',
-  'BHCR offers trained manpower, security services, housekeeping, sanitation, and hospital support solutions across Telangana and nearby regions.',
-  'bhcr, manpower services, security services, housekeeping, hospital facility management',
+  'My Home Organization',
+  'My Home Organisation is an independent non-profit charitable trust and has no affiliation with any other organisation or company business using the name "My Home".',
+  'rozychristina165@gmail.com',
+  '+91 9676101012, +91 9392821012, +91 8688661012',
+  'My Home Organisation, Plot No. 15, Sai Bhavani Nagar, Ayyappa Temple Road opposite Sai Bhavani Nagar Electrical Substation, Boduppal, Medchal Malkajgiri, Hyderabad',
+  'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3806.902524962234!2d78.57345637369001!3d17.41646490196972!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb9eb0b7ff9ca3%3A0xf7d6ae51742ace66!2sSai%20Bhavani%20Nagar%20Electrical%20Substation!5e0!3m2!1sen!2sin!4v1783417326056!5m2!1sen!2sin',
+  'My Home Organization | Education, Food, Healthcare & Community Welfare',
+  'My Home Organization is an independent non-profit charitable trust dedicated to supporting orphaned children, elderly people, homeless individuals, widows, education, food assistance, healthcare, and community welfare through compassion and service.',
+  'My Home Organization, NGO Hyderabad, Charity Trust, Non Profit Organization, Elderly Care, Orphan Support, Food Distribution, Education Support',
   NOW()
 );

@@ -290,7 +290,7 @@ $siteSocialLinks = mh_social_links();
                         <div class="main-menu-three__left">
                             <div class="main-menu-three__logo">
                                 <a href="index.php"><img src="<?php echo mh_esc($siteLogo); ?>" alt="<?php echo mh_esc($siteName); ?>"
-                                        style="height: 60px;"></a>
+                                        style="height: auto;width:200px;"></a>
                             </div>
                         </div>
                         <div class="main-menu-three__main-menu-box">

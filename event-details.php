@@ -13,14 +13,6 @@ if (!$event) {
         'short_description' => '',
         'description' => 'The requested event is not available.',
         'image' => '',
-        'event_date' => '',
-        'event_time' => '',
-        'location' => '',
-        'venue' => '',
-        'organizer' => '',
-        'contact_email' => '',
-        'contact_phone' => '',
-        'registration_link' => '',
     ];
 }
 
@@ -30,9 +22,7 @@ $imageUrl = mh_asset_url($event['image'] ?? '', 'uploads/events');
 <section class="page-header">
     <div class="page-header__bg" style="background-image: url(assets/images/backgrounds/fbg.png);"></div>
 
-    <div class="page-header__shape-2 float-bob-y">
-        <img src="assets/images/shapes/page-header-shape-2.png" alt="">
-    </div>
+    
     <div class="container">
         <div class="page-header__inner">
             <h2><?php echo mh_esc($event['event_title']); ?></h2>
@@ -62,46 +52,8 @@ $imageUrl = mh_asset_url($event['image'] ?? '', 'uploads/events');
                     <div class="blog-details__content">
                         <h3 class="blog-details__title"><?php echo mh_esc($event['event_title']); ?></h3>
 
-                        <?php if (!empty($event['short_description'])): ?>
-                            <p class="blog-details__text-1"><?php echo nl2br(mh_esc($event['short_description'])); ?></p>
-                        <?php endif; ?>
-
-                        <p class="blog-details__text-2"><?php echo nl2br(mh_esc($event['description'])); ?></p>
-
-                        <?php if (!empty($event['event_date']) || !empty($event['location']) || !empty($event['venue'])): ?>
-                            <div class="blog-details__quote-box">
-                                <p class="blog-details__quote-text">
-                                    <?php if (!empty($event['event_date'])): ?>
-                                        Date: <?php echo mh_esc(date('M d, Y', strtotime($event['event_date']))); ?><br>
-                                    <?php endif; ?>
-                                    <?php if (!empty($event['event_time'])): ?>
-                                        Time: <?php echo mh_esc($event['event_time']); ?><br>
-                                    <?php endif; ?>
-                                    <?php if (!empty($event['location'])): ?>
-                                        Location: <?php echo mh_esc($event['location']); ?><br>
-                                    <?php endif; ?>
-                                    <?php if (!empty($event['venue'])): ?>
-                                        Venue: <?php echo mh_esc($event['venue']); ?>
-                                    <?php endif; ?>
-                                </p>
-                            </div>
-                        <?php endif; ?>
-
-                        <?php if (!empty($event['organizer']) || !empty($event['contact_email']) || !empty($event['contact_phone']) || !empty($event['registration_link'])): ?>
-                            <p class="blog-details__text-3">
-                                <?php if (!empty($event['organizer'])): ?>
-                                    Organizer: <?php echo mh_esc($event['organizer']); ?><br>
-                                <?php endif; ?>
-                                <?php if (!empty($event['contact_email'])): ?>
-                                    Email: <a href="mailto:<?php echo mh_esc($event['contact_email']); ?>"><?php echo mh_esc($event['contact_email']); ?></a><br>
-                                <?php endif; ?>
-                                <?php if (!empty($event['contact_phone'])): ?>
-                                    Phone: <a href="tel:<?php echo mh_esc($event['contact_phone']); ?>"><?php echo mh_esc($event['contact_phone']); ?></a><br>
-                                <?php endif; ?>
-                                <?php if (!empty($event['registration_link'])): ?>
-                                    <a href="<?php echo mh_esc($event['registration_link']); ?>" target="_blank" rel="noopener">Register Now</a>
-                                <?php endif; ?>
-                            </p>
+                        <?php if (!empty($event['description'])): ?>
+                            <p class="blog-details__text-2"><?php echo nl2br(mh_esc($event['description'])); ?></p>
                         <?php endif; ?>
                     </div>
                 </div>

@@ -107,8 +107,7 @@ include_once '../../includes/header.php';
                     <th style="width: 80px;">Image</th>
                     <th>Title</th>
                     <th>Category</th>
-                    <th>Date</th>
-                    <th>Location</th>
+                    <th>Description</th>
                     <th style="width: 80px;">Featured</th>
                     <th style="width: 80px;">Status</th>
                     <th style="width: 150px;">Actions</th>
@@ -117,7 +116,7 @@ include_once '../../includes/header.php';
             <tbody>
                 <?php if (empty($events)): ?>
                 <tr>
-                    <td colspan="9">
+                    <td colspan="8">
                         <div class="module-empty-state">
                             <i class="fas fa-calendar-plus module-empty-state-icon"></i>
                             <p class="module-empty-state-text">No events found</p>
@@ -145,8 +144,7 @@ include_once '../../includes/header.php';
                     </td>
                     <td><strong><?php echo htmlspecialchars($event['event_title']); ?></strong></td>
                     <td><span class="module-badge"><?php echo htmlspecialchars($event['event_category']); ?></span></td>
-                    <td><?php echo date('M d, Y', strtotime($event['event_date'])); ?></td>
-                    <td><?php echo htmlspecialchars($event['location']); ?></td>
+                    <td><?php echo htmlspecialchars(mb_strimwidth($event['description'] ?? '', 0, 80, '...')); ?></td>
                     <td>
                         <a href="?featured=<?php echo $event['id']; ?>" class="module-status-link">
                             <span class="module-status module-status-<?php echo $event['is_featured'] ? 'active' : 'inactive'; ?>">

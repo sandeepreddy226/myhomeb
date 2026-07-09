@@ -209,12 +209,6 @@ include_once '../../includes/header.php';
                             </a>
                         <?php endif; ?>
 
-                        <?php if ($phoneLink !== ''): ?>
-                            <a href="<?php echo htmlspecialchars($phoneLink); ?>" class="module-detail-action-link module-detail-action-link-secondary">
-                                <i class="fas fa-phone-volume"></i> Call sender
-                            </a>
-                        <?php endif; ?>
-
                         <a href="list.php" class="module-detail-action-link module-detail-action-link-muted">
                             <i class="fas fa-arrow-left"></i> Back to inbox
                         </a>

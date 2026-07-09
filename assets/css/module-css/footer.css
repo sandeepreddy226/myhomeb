@@ -637,6 +637,26 @@
     display: inline-block;
 }
 
+.footer-widget-two__about-logo a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 100%;
+    padding: 12px 16px;
+    background-color: var(--helpest-white);
+    border: 1px solid rgba(255, 255, 255, .75);
+    border-radius: 8px;
+    box-shadow: 0 14px 35px rgba(0, 0, 0, .22);
+}
+
+.footer-widget-two__about-logo img {
+    display: block;
+    max-width: min(240px, 100%);
+    max-height: 72px;
+    width: auto;
+    height: auto;
+}
+
 .footer-widget-two__about-text {
     margin: 0;
     color: var(--helpest-white);

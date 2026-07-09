@@ -17,14 +17,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $event_category = trim($_POST['event_category']);
         $short_description = trim($_POST['short_description']);
         $description = trim($_POST['description']);
-        $event_date = trim($_POST['event_date']);
-        $event_time = trim($_POST['event_time']);
-        $location = trim($_POST['location']);
-        $venue = trim($_POST['venue']);
-        $organizer = trim($_POST['organizer']);
-        $contact_email = trim($_POST['contact_email']);
-        $contact_phone = trim($_POST['contact_phone']);
-        $registration_link = trim($_POST['registration_link']);
+        $event_date = date('Y-m-d H:i:s');
+        $event_time = '';
+        $location = '';
+        $venue = '';
+        $organizer = '';
+        $contact_email = '';
+        $contact_phone = '';
+        $registration_link = '';
         $is_featured = isset($_POST['is_featured']) ? 1 : 0;
         $status = isset($_POST['status']) ? 1 : 0;
         $sort_order = intval($_POST['sort_order']);
@@ -33,8 +33,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $error = "Event title is required!";
         } elseif (empty($event_category)) {
             $error = "Event category is required!";
-        } elseif (empty($event_date)) {
-            $error = "Event date is required!";
         } else {
             $image = '';
             if (isset($_FILES['image']) && $_FILES['image']['error'] === UPLOAD_ERR_OK) {
@@ -147,80 +145,9 @@ include_once '../../includes/header.php';
                 </div>
 
                 <div class="form-group">
-                    <label class="form-label" for="description">Full Description</label>
+                    <label class="form-label" for="description">Description</label>
                     <textarea class="form-control" id="description" name="description" 
-                              rows="5" placeholder="Detailed description"><?php echo htmlspecialchars($_POST['description'] ?? ''); ?></textarea>
-                </div>
-                
-                <div class="row">
-                    <div class="col-md-6">
-                        <div class="form-group">
-                            <label class="form-label" for="event_date">Event Date *</label>
-                            <input type="datetime-local" class="form-control" id="event_date" name="event_date" 
-                                   value="<?php echo htmlspecialchars($_POST['event_date'] ?? ''); ?>" required>
-                        </div>
-                    </div>
-                    <div class="col-md-6">
-                        <div class="form-group">
-                            <label class="form-label" for="event_time">Event Time</label>
-                            <input type="text" class="form-control" id="event_time" name="event_time" 
-                                   value="<?php echo htmlspecialchars($_POST['event_time'] ?? ''); ?>" 
-                                   placeholder="e.g., 9:00 AM - 5:00 PM">
-                        </div>
-                    </div>
-                </div>
-
-                <div class="row">
-                    <div class="col-md-6">
-                        <div class="form-group">
-                            <label class="form-label" for="location">Location</label>
-                            <input type="text" class="form-control" id="location" name="location" 
-                                   value="<?php echo htmlspecialchars($_POST['location'] ?? ''); ?>" 
-                                   placeholder="e.g., Community Center">
-                        </div>
-                    </div>
-                    <div class="col-md-6">
-                        <div class="form-group">
-                            <label class="form-label" for="venue">Venue</label>
-                            <input type="text" class="form-control" id="venue" name="venue" 
-                                   value="<?php echo htmlspecialchars($_POST['venue'] ?? ''); ?>" 
-                                   placeholder="e.g., Community Hall">
-                        </div>
-                    </div>
-                </div>
-
-                <div class="row">
-                    <div class="col-md-6">
-                        <div class="form-group">
-                            <label class="form-label" for="organizer">Organizer</label>
-                            <input type="text" class="form-control" id="organizer" name="organizer" 
-                                   value="<?php echo htmlspecialchars($_POST['organizer'] ?? 'My Home Organization'); ?>">
-                        </div>
-                    </div>
-                    <div class="col-md-6">
-                        <div class="form-group">
-                            <label class="form-label" for="registration_link">Registration Link</label>
-                            <input type="text" class="form-control" id="registration_link" name="registration_link" 
-                                   value="<?php echo htmlspecialchars($_POST['registration_link'] ?? ''); ?>">
-                        </div>
-                    </div>
-                </div>
-
-                <div class="row">
-                    <div class="col-md-6">
-                        <div class="form-group">
-                            <label class="form-label" for="contact_email">Contact Email</label>
-                            <input type="email" class="form-control" id="contact_email" name="contact_email" 
-                                   value="<?php echo htmlspecialchars($_POST['contact_email'] ?? ''); ?>">
-                        </div>
-                    </div>
-                    <div class="col-md-6">
-                        <div class="form-group">
-                            <label class="form-label" for="contact_phone">Contact Phone</label>
-                            <input type="text" class="form-control" id="contact_phone" name="contact_phone" 
-                                   value="<?php echo htmlspecialchars($_POST['contact_phone'] ?? ''); ?>">
-                        </div>
-                    </div>
+                              rows="8" placeholder="Enter event details (date, time, location, contact info, etc.)"><?php echo htmlspecialchars($_POST['description'] ?? ''); ?></textarea>
                 </div>
             </div>
             

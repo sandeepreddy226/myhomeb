@@ -107,10 +107,10 @@ include_once '../../includes/header.php';
                         <th style="width: 80px;">Image</th>
                         <th>Title</th>
                         <th>Category</th>
+                        <th>Description</th>
                         <th style="width: 100px;">Order</th>
                         <th style="width: 80px;">Featured</th>
                         <th style="width: 100px;">Status</th>
-                        <th style="width: 120px;">Created</th>
                         <th style="width: 150px;">Actions</th>
                     </tr>
                 </thead>
@@ -145,6 +145,7 @@ include_once '../../includes/header.php';
                         </td>
                         <td><strong><?php echo htmlspecialchars($activity['activity_title']); ?></strong></td>
                         <td><span class="module-badge"><?php echo htmlspecialchars($activity['activity_category']); ?></span></td>
+                        <td><?php echo htmlspecialchars(mb_strimwidth($activity['description'] ?? '', 0, 80, '...')); ?></td>
                         <td><?php echo (int) $activity['sort_order']; ?></td>
                         <td>
                             <a href="?featured=<?php echo $activity['id']; ?>" class="module-status-link">
@@ -161,7 +162,6 @@ include_once '../../includes/header.php';
                                 </span>
                             </a>
                         </td>
-                        <td><?php echo date('M d, Y', strtotime($activity['created_at'])); ?></td>
                         <td>
                             <div class="module-actions">
                                 <a href="edit.php?id=<?php echo $activity['id']; ?>" 

@@ -40,8 +40,7 @@
 
                             <div class="footer-widget-two__about-logo">
                                 <a href="index.php">
-                                    <img src="<?php echo mh_esc(mh_settings_image('footer_logo', mh_settings_image('site_logo', 'assets/images/logos/logo-h.png'))); ?>" alt="<?php echo mh_esc(mh_setting('site_name')); ?>"
-                                        style="height: 60px;">
+                                    <img src="<?php echo mh_esc(mh_settings_image('footer_logo', mh_settings_image('site_logo', 'assets/images/logos/logo-h.png'))); ?>" alt="<?php echo mh_esc(mh_setting('site_name')); ?>">
                                 </a>
                             </div>
 

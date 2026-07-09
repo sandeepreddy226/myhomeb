@@ -3,11 +3,10 @@ include 'includes/header.php';
 require_once 'includes/frontend-data.php';
 
 $perPage = 6;
-$page = mh_page();
-$totalEvents = mh_count_rows('events', 'status = 1');
-$totalPages = max(1, (int) ceil($totalEvents / $perPage));
-$page = min($page, $totalPages);
-$offset = ($page - 1) * $perPage;
+$pagination = mh_paginate(mh_count_rows('events', 'status = 1'), $perPage);
+$page = $pagination['page'];
+$totalPages = $pagination['total_pages'];
+$offset = $pagination['offset'];
 $events = mh_fetch_all(
     "SELECT * FROM events WHERE status = 1 ORDER BY sort_order ASC, event_date DESC LIMIT {$perPage} OFFSET {$offset}"
 );
@@ -32,7 +31,7 @@ $events = mh_fetch_all(
 <!--Page Header End-->
 
 <!--Events Page Start-->
-<section class="causes-one causes-page">
+<section class="causes-one causes-page listing-page">
     <div class="container">
         <div class="row">
             <?php if (empty($events)): ?>
@@ -65,7 +64,7 @@ $events = mh_fetch_all(
                                 <a href="<?php echo mh_esc($detailUrl); ?>"><?php echo mh_esc($event['event_title']); ?></a>
                             </h3>
                             <p class="causes-one__text">
-                                <?php echo mh_esc(mh_excerpt($event['short_description'] ?: $event['description'])); ?>
+                                <?php echo mh_esc(mh_excerpt($event['short_description'] ?? '')); ?>
                             </p>
                         </div>
                     </div>

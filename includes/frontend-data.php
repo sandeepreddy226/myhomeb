@@ -201,29 +201,113 @@ if (!function_exists('mh_page')) {
     }
 }
 
+if (!function_exists('mh_paginate')) {
+    function mh_paginate(int $totalItems, int $perPage): array
+    {
+        $perPage = max(1, $perPage);
+        $totalPages = $totalItems > 0 ? (int) ceil($totalItems / $perPage) : 0;
+        $page = mh_page();
+
+        if ($totalPages > 0) {
+            $page = min($page, $totalPages);
+        } else {
+            $page = 1;
+        }
+
+        return [
+            'page' => $page,
+            'per_page' => $perPage,
+            'offset' => ($page - 1) * $perPage,
+            'total_items' => $totalItems,
+            'total_pages' => $totalPages,
+        ];
+    }
+}
+
+if (!function_exists('mh_pagination_url')) {
+    function mh_pagination_url(string $baseFile, int $page): string
+    {
+        return mh_esc($baseFile) . '?page=' . $page;
+    }
+}
+
+if (!function_exists('mh_pagination_pages')) {
+    function mh_pagination_pages(int $currentPage, int $totalPages): array
+    {
+        if ($totalPages <= 7) {
+            return range(1, $totalPages);
+        }
+
+        $pages = [1];
+
+        $start = max(2, $currentPage - 1);
+        $end = min($totalPages - 1, $currentPage + 1);
+
+        if ($start > 2) {
+            $pages[] = 'ellipsis-start';
+        }
+
+        for ($i = $start; $i <= $end; $i++) {
+            $pages[] = $i;
+        }
+
+        if ($end < $totalPages - 1) {
+            $pages[] = 'ellipsis-end';
+        }
+
+        $pages[] = $totalPages;
+
+        return $pages;
+    }
+}
+
 if (!function_exists('mh_render_pagination')) {
     function mh_render_pagination(int $currentPage, int $totalPages, string $baseFile): void
     {
         if ($totalPages <= 1) {
             return;
         }
+
+        $pages = mh_pagination_pages($currentPage, $totalPages);
         ?>
-        <div class="blog-list__pagination mt-5">
-            <ul class="pg-pagination list-unstyled">
-                <?php if ($currentPage > 1): ?>
-                    <li><a href="<?php echo mh_esc($baseFile); ?>?page=<?php echo $currentPage - 1; ?>"><i class="fas fa-angle-left"></i></a></li>
-                <?php endif; ?>
+        <div class="row">
+            <div class="col-12">
+                <nav class="blog-list__pagination mh-list-pagination" aria-label="Page navigation">
+                    <ul class="pg-pagination list-unstyled">
+                        <li class="mh-page-nav <?php echo $currentPage <= 1 ? 'disabled' : ''; ?>">
+                            <?php if ($currentPage > 1): ?>
+                                <a href="<?php echo mh_pagination_url($baseFile, $currentPage - 1); ?>" aria-label="Previous page">
+                                    <i class="fas fa-angle-left"></i>
+                                </a>
+                            <?php else: ?>
+                                <span aria-hidden="true"><i class="fas fa-angle-left"></i></span>
+                            <?php endif; ?>
+                        </li>
 
-                <?php for ($i = 1; $i <= $totalPages; $i++): ?>
-                    <li class="<?php echo $i === $currentPage ? 'active' : ''; ?>">
-                        <a href="<?php echo mh_esc($baseFile); ?>?page=<?php echo $i; ?>"><?php echo $i; ?></a>
-                    </li>
-                <?php endfor; ?>
+                        <?php foreach ($pages as $page): ?>
+                            <?php if (is_string($page)): ?>
+                                <li class="mh-page-ellipsis"><span>&hellip;</span></li>
+                            <?php elseif ((int) $page === $currentPage): ?>
+                                <li class="active"><span><?php echo (int) $page; ?></span></li>
+                            <?php else: ?>
+                                <li>
+                                    <a href="<?php echo mh_pagination_url($baseFile, (int) $page); ?>"><?php echo (int) $page; ?></a>
+                                </li>
+                            <?php endif; ?>
+                        <?php endforeach; ?>
 
-                <?php if ($currentPage < $totalPages): ?>
-                    <li><a href="<?php echo mh_esc($baseFile); ?>?page=<?php echo $currentPage + 1; ?>"><i class="fas fa-angle-right"></i></a></li>
-                <?php endif; ?>
-            </ul>
+                        <li class="mh-page-nav <?php echo $currentPage >= $totalPages ? 'disabled' : ''; ?>">
+                            <?php if ($currentPage < $totalPages): ?>
+                                <a href="<?php echo mh_pagination_url($baseFile, $currentPage + 1); ?>" aria-label="Next page">
+                                    <i class="fas fa-angle-right"></i>
+                                </a>
+                            <?php else: ?>
+                                <span aria-hidden="true"><i class="fas fa-angle-right"></i></span>
+                            <?php endif; ?>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
         </div>
         <?php
     }

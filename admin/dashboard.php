@@ -355,7 +355,7 @@ require_once INCLUDES_PATH . 'header.php';
             <div class="admin-table-body">
                 <?php
                 try {
-                    $events = $pdo->query("SELECT id, event_title, event_category, event_date, location, status FROM events WHERE status = 1 ORDER BY event_date ASC LIMIT 10");
+                    $events = $pdo->query("SELECT id, event_title, event_category, description, status FROM events WHERE status = 1 ORDER BY sort_order ASC, event_date DESC LIMIT 10");
                     if ($events->rowCount() > 0):
                 ?>
                 <table class="admin-table">
@@ -364,8 +364,7 @@ require_once INCLUDES_PATH . 'header.php';
                             <th>ID</th>
                             <th>Event</th>
                             <th>Category</th>
-                            <th>Date</th>
-                            <th>Location</th>
+                            <th>Description</th>
                             <th>Action</th>
                         </tr>
                     </thead>
@@ -381,17 +380,12 @@ require_once INCLUDES_PATH . 'header.php';
                                 </div>
                             </td>
                             <td><span class="admin-table-badge"><?php echo htmlspecialchars($e['event_category']); ?></span></td>
-                            <td><?php echo date("M d, Y", strtotime($e['event_date'])); ?></td>
-                            <td><span class="admin-table-ellipsis" title="<?php echo htmlspecialchars($e['location']); ?>"><?php echo htmlspecialchars($e['location']); ?></span></td>
+                            <td><span class="admin-table-ellipsis" title="<?php echo htmlspecialchars($e['description'] ?? ''); ?>"><?php echo htmlspecialchars(mb_strimwidth($e['description'] ?? '', 0, 60, '...')); ?></span></td>
                             <td>
                                 <div class="admin-table-actions">
                                     <a href="<?php echo ADMIN_URL; ?>modules/events/edit.php?id=<?php echo $e['id']; ?>" 
                                        class="admin-table-action admin-table-action-icon" title="Edit Event" aria-label="Edit event">
                                         <i class="fas fa-edit"></i>
-                                    </a>
-                                    <a href="<?php echo ADMIN_URL; ?>modules/events/view.php?id=<?php echo $e['id']; ?>" 
-                                       class="admin-table-action admin-table-action-icon" title="View Event" aria-label="View event">
-                                        <i class="fas fa-eye"></i>
                                     </a>
                                 </div>
                             </td>

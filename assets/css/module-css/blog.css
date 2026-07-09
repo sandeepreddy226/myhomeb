@@ -736,7 +736,7 @@
 .blog-details {
     position: relative;
     display: block;
-    padding: 20px 0 120px;
+    padding: 20px 0 20px;
     z-index: 1;
 }
 
@@ -1611,6 +1611,73 @@
 
 .blog-page .blog-list__pagination {
     margin-top: 30px;
+}
+
+.mh-list-pagination {
+    margin-top: 40px;
+    margin-bottom: 10px;
+}
+
+.mh-list-pagination .pg-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+}
+
+.mh-list-pagination .pg-pagination li {
+    display: inline-flex;
+    margin-right: 0;
+}
+
+.mh-list-pagination .pg-pagination li a,
+.mh-list-pagination .pg-pagination li span {
+    height: 50px;
+    min-width: 50px;
+    padding: 0 12px;
+    text-align: center;
+    line-height: 50px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--helpest-black);
+    font-weight: 700;
+    font-size: 20px;
+    border-radius: 50%;
+    background-color: transparent;
+    border: 1px solid rgba(var(--helpest-black-rgb), .20);
+    font-family: var(--helpest-font-two);
+    transition: all 500ms ease;
+}
+
+.mh-list-pagination .pg-pagination li.active span,
+.mh-list-pagination .pg-pagination li a:hover {
+    border: 1px solid var(--helpest-base);
+    color: var(--helpest-black);
+}
+
+.mh-list-pagination .pg-pagination li.mh-page-nav a,
+.mh-list-pagination .pg-pagination li.mh-page-nav span {
+    min-width: 50px;
+}
+
+.mh-list-pagination .pg-pagination li.mh-page-nav.disabled span {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.mh-list-pagination .pg-pagination li.mh-page-ellipsis span {
+    min-width: auto;
+    border: none;
+    background: transparent;
+    padding: 0 4px;
+}
+
+.listing-page {
+    padding-bottom: 30px;
 }
 
 .blog-one ul li:nth-child(4) .blog-one__meta li p span {

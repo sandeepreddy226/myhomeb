@@ -3,11 +3,10 @@ include 'includes/header.php';
 require_once 'includes/frontend-data.php';
 
 $perPage = 8;
-$page = mh_page();
-$totalImages = mh_count_rows('gallery_images');
-$totalPages = max(1, (int) ceil($totalImages / $perPage));
-$page = min($page, $totalPages);
-$offset = ($page - 1) * $perPage;
+$pagination = mh_paginate(mh_count_rows('gallery_images'), $perPage);
+$page = $pagination['page'];
+$totalPages = $pagination['total_pages'];
+$offset = $pagination['offset'];
 $images = mh_fetch_all(
     "SELECT * FROM gallery_images ORDER BY sort_order ASC, created_at DESC LIMIT {$perPage} OFFSET {$offset}"
 );
@@ -32,7 +31,7 @@ $images = mh_fetch_all(
 <!--Page Header End-->
 
 <!--Gallery Page Start-->
-<section class="gallery-page">
+<section class="gallery-page listing-page">
     <div class="container">
         <div class="row">
             <?php if (empty($images)): ?>

@@ -30,11 +30,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $activity_category = trim($_POST['activity_category']);
         $short_description = trim($_POST['short_description']);
         $description = trim($_POST['description']);
-        $start_date = trim($_POST['start_date']);
-        $end_date = trim($_POST['end_date']);
-        $location = trim($_POST['location']);
-        $impact_number = trim($_POST['impact_number']);
-        $impact_label = trim($_POST['impact_label']);
+        $start_date = $activity['start_date'];
+        $end_date = $activity['end_date'];
+        $location = $activity['location'];
+        $impact_number = $activity['impact_number'];
+        $impact_label = $activity['impact_label'];
         $is_featured = isset($_POST['is_featured']) ? 1 : 0;
         $status = isset($_POST['status']) ? 1 : 0;
         $sort_order = intval($_POST['sort_order']);
@@ -175,51 +175,8 @@ include_once '../../includes/header.php';
                 </div>
 
                 <div class="form-group">
-                    <label class="form-label" for="description">Full Description</label>
-                    <textarea class="form-control" id="description" name="description" rows="5"><?php echo htmlspecialchars($activity['description']); ?></textarea>
-                </div>
-                
-                <div class="row">
-                    <div class="col-md-6">
-                        <div class="form-group">
-                            <label class="form-label" for="start_date">Start Date</label>
-                            <input type="date" class="form-control" id="start_date" name="start_date" 
-                                   value="<?php echo htmlspecialchars($activity['start_date']); ?>">
-                        </div>
-                    </div>
-                    <div class="col-md-6">
-                        <div class="form-group">
-                            <label class="form-label" for="end_date">End Date</label>
-                            <input type="date" class="form-control" id="end_date" name="end_date" 
-                                   value="<?php echo htmlspecialchars($activity['end_date']); ?>">
-                        </div>
-                    </div>
-                </div>
-
-                <div class="form-group">
-                    <label class="form-label" for="location">Location</label>
-                    <input type="text" class="form-control" id="location" name="location" 
-                           value="<?php echo htmlspecialchars($activity['location']); ?>" 
-                           placeholder="e.g., Various Locations">
-                </div>
-
-                <div class="row">
-                    <div class="col-md-6">
-                        <div class="form-group">
-                            <label class="form-label" for="impact_number">Impact Number</label>
-                            <input type="text" class="form-control" id="impact_number" name="impact_number" 
-                                   value="<?php echo htmlspecialchars($activity['impact_number']); ?>" 
-                                   placeholder="e.g., 500+">
-                        </div>
-                    </div>
-                    <div class="col-md-6">
-                        <div class="form-group">
-                            <label class="form-label" for="impact_label">Impact Label</label>
-                            <input type="text" class="form-control" id="impact_label" name="impact_label" 
-                                   value="<?php echo htmlspecialchars($activity['impact_label']); ?>" 
-                                   placeholder="e.g., Children Educated">
-                        </div>
-                    </div>
+                    <label class="form-label" for="description">Description</label>
+                    <textarea class="form-control" id="description" name="description" rows="8" placeholder="Enter activity details (dates, location, impact info, etc.)"><?php echo htmlspecialchars($activity['description']); ?></textarea>
                 </div>
             </div>
             

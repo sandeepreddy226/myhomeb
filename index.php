@@ -266,7 +266,7 @@ $testimonials = mh_fetch_all(
                                 <a href="event-details.php?id=<?php echo $event['id']; ?>"><?php echo htmlspecialchars($event['event_title']); ?></a>
                             </h3>
                             <p class="causes-one__text">
-                                <?php echo htmlspecialchars($event['short_description'] ?? $event['description']); ?>
+                                <?php echo mh_esc(mh_excerpt($event['short_description'] ?? '')); ?>
                             </p>
                         </div>
                     </div>
@@ -430,7 +430,7 @@ $testimonials = mh_fetch_all(
                                 <a href="activities-details.php?id=<?php echo $activity['id']; ?>"><?php echo htmlspecialchars($activity['activity_title']); ?></a>
                             </h3>
                             <p class="causes-one__text">
-                                <?php echo htmlspecialchars($activity['short_description'] ?? $activity['description']); ?>
+                                <?php echo mh_esc(mh_excerpt($activity['short_description'] ?? '')); ?>
                             </p>
                         </div>
                     </div>

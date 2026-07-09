@@ -13,11 +13,6 @@ if (!$activity) {
         'short_description' => '',
         'description' => 'The requested activity is not available.',
         'image' => '',
-        'start_date' => '',
-        'end_date' => '',
-        'location' => '',
-        'impact_number' => '',
-        'impact_label' => '',
     ];
 }
 
@@ -25,7 +20,7 @@ $imageUrl = mh_asset_url($activity['image'] ?? '', 'uploads/activities');
 ?>
 <!--Page Header Start-->
 <section class="page-header">
-    <div class="page-header__bg" style="background-image: url(assets/images/backgrounds/fbg.png);"></div>
+    <div class="page-header__bg" style="background-image: url(assets/images/backgrounds/acbg.png);"></div>
 
     <div class="container">
         <div class="page-header__inner">
@@ -57,29 +52,8 @@ $imageUrl = mh_asset_url($activity['image'] ?? '', 'uploads/activities');
                     <div class="blog-details__content">
                         <h3 class="blog-details__title"><?php echo mh_esc($activity['activity_title']); ?></h3>
 
-                        <?php if (!empty($activity['short_description'])): ?>
-                            <p class="blog-details__text-1"><?php echo nl2br(mh_esc($activity['short_description'])); ?></p>
-                        <?php endif; ?>
-
-                        <p class="blog-details__text-2"><?php echo nl2br(mh_esc($activity['description'])); ?></p>
-
-                        <?php if (!empty($activity['impact_number']) || !empty($activity['location']) || !empty($activity['start_date'])): ?>
-                            <div class="blog-details__quote-box">
-                                <p class="blog-details__quote-text">
-                                    <?php if (!empty($activity['impact_number'])): ?>
-                                        Impact: <?php echo mh_esc($activity['impact_number'] . ' ' . $activity['impact_label']); ?><br>
-                                    <?php endif; ?>
-                                    <?php if (!empty($activity['location'])): ?>
-                                        Location: <?php echo mh_esc($activity['location']); ?><br>
-                                    <?php endif; ?>
-                                    <?php if (!empty($activity['start_date'])): ?>
-                                        Start Date: <?php echo mh_esc(date('M d, Y', strtotime($activity['start_date']))); ?><br>
-                                    <?php endif; ?>
-                                    <?php if (!empty($activity['end_date'])): ?>
-                                        End Date: <?php echo mh_esc(date('M d, Y', strtotime($activity['end_date']))); ?>
-                                    <?php endif; ?>
-                                </p>
-                            </div>
+                        <?php if (!empty($activity['description'])): ?>
+                            <p class="blog-details__text-2"><?php echo nl2br(mh_esc($activity['description'])); ?></p>
                         <?php endif; ?>
                     </div>
                 </div>
