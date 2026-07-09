@@ -726,7 +726,7 @@
     transition: all 1500ms ease;
 }
 
-.main-slider-two__title span {
+.main-slider-two__title > span {
     color: var(--helpest-base);
 }
 

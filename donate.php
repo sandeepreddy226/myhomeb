@@ -56,9 +56,9 @@ include 'includes/header.php';
 
                 <div class="donate-page__card-footer">
                     <div class="donate-page__trust-icons">
-                        <img src="assets/images/logos/r.jpg" alt="Razorpay">
+                        <img class="donate-page__trust-icon" src="assets/images/logos/r.jpg" alt="Razorpay">
 
-                        <img src="assets/images/logos/u.jpg" alt="UPI">
+                        <img class="donate-page__trust-icon" src="assets/images/logos/u.jpg" alt="UPI">
                     </div>
 
                     <button type="submit" form="donation-form" id="donate-btn" class="thm-btn donate-page__btn">

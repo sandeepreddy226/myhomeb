@@ -1,6 +1,7 @@
-/* Scope styling to this specific container to avoid messing up your other site styles */
+/* Contact page layout */
 .expert-contact-section {
     max-width: 1200px;
+    width: calc(100% - 30px);
     margin: 40px auto;
     display: flex;
     gap: 20px;
@@ -12,9 +13,8 @@
     box-sizing: border-box;
 }
 
-/* Common Header Style */
 .expert-card-header {
-    background-color: var(--helpest-black);
+    background-color: var(--helpest-base);
     color: var(--helpest-white);
     text-align: center;
     padding: 18px;
@@ -23,11 +23,11 @@
     font-family: var(--helpest-font-two);
 }
 
-/* --- LEFT SIDE: INFO BOXES --- */
 .expert-info-side {
     flex: 1;
+    min-width: 0;
     background-color: #ffffff;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
     border: 1px solid #eee;
 }
 
@@ -45,10 +45,10 @@
     justify-content: center;
 }
 
-/* THE CROSS BORDER LOGIC */
 .expert-info-box:nth-child(odd) {
     border-right: 1px solid #e5e5e5;
 }
+
 .expert-info-box:nth-child(-n+2) {
     border-bottom: 1px solid #e5e5e5;
 }
@@ -61,7 +61,7 @@
 
 .expert-info-box h3 {
     font-size: 19px;
-    color: var(--helpest-black);
+    color: var(--helpest-base);
     margin-bottom: 8px;
     font-weight: 600;
     font-family: var(--helpest-font-two);
@@ -72,13 +72,23 @@
     color: #555;
     line-height: 1.5;
     margin: 0;
+    word-break: break-word;
 }
 
-/* --- RIGHT SIDE: FORM --- */
+.expert-info-box p a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.expert-info-box p a:hover {
+    color: var(--helpest-base);
+}
+
 .expert-form-side {
     flex: 1;
-    background-color: #f1f9fb; /* Using theme extra color */
-    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    min-width: 0;
+    background-color: #e9ecef;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
     border: 1px solid #ddd;
 }
 
@@ -95,12 +105,22 @@
 .expert-input-group {
     position: relative;
     flex: 1;
+    min-width: 0;
 }
 
-.expert-input-group input, 
+.expert-input-group i {
+    position: absolute;
+    left: 12px;
+    top: 17px;
+    color: #444;
+    font-size: 14px;
+    pointer-events: none;
+}
+
+.expert-input-group input,
 .expert-input-group textarea {
     width: 100%;
-    padding: 11px 12px;
+    padding: 11px 12px 11px 35px;
     border: 1px solid #ccc;
     border-radius: 3px;
     font-size: 14px;
@@ -110,13 +130,90 @@
 }
 
 .expert-input-group textarea {
+    padding-left: 12px;
     resize: vertical;
     min-height: 120px;
 }
 
-/* Responsive adjustments */
-@media (max-width: 900px) {
+.expert-submit-btn {
+    background-color: var(--helpest-base);
+    color: #ffffff;
+    border: none;
+    padding: 12px 40px;
+    font-size: 16px;
+    font-weight: 500;
+    border-radius: 4px;
+    cursor: pointer;
+    display: block;
+    margin: 20px auto 0;
+    transition: background 0.3s ease;
+    max-width: 100%;
+}
+
+.expert-submit-btn:hover {
+    background-color: var(--helpest-black);
+}
+
+.expert-submit-btn i {
+    margin-left: 10px;
+    font-size: 14px;
+}
+
+/* Tablet: 768px – 1023px */
+@media (max-width: 1023px) {
     .expert-contact-section {
         flex-direction: column;
+        margin: 30px auto;
+    }
+
+    .expert-form-row {
+        flex-wrap: wrap;
+    }
+
+    .expert-input-group {
+        flex: 1 1 calc(50% - 8px);
+    }
+}
+
+/* Mobile: max 767px */
+@media (max-width: 767px) {
+    .expert-contact-section {
+        width: calc(100% - 24px);
+        margin: 24px auto;
+        gap: 16px;
+    }
+
+    .expert-info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .expert-info-box:nth-child(odd) {
+        border-right: none;
+    }
+
+    .expert-info-box {
+        border-bottom: 1px solid #e5e5e5;
+        padding: 30px 16px;
+    }
+
+    .expert-info-box:last-child {
+        border-bottom: none;
+    }
+
+    .expert-form-row {
+        flex-direction: column;
+    }
+
+    .expert-input-group {
+        flex: 1 1 100%;
+    }
+
+    .expert-form-padding {
+        padding: 20px;
+    }
+
+    .expert-card-header {
+        font-size: 18px;
+        padding: 14px;
     }
 }

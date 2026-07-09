@@ -14,6 +14,7 @@ $flash = bhcr_get_flash('admin_banners_form');
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     try {
         $title = trim($_POST['title']);
+        $title_highlight = trim($_POST['title_highlight'] ?? '');
         $sub_title = trim($_POST['sub_title']);
         $caption = trim($_POST['caption']);
         $button_text = trim($_POST['button_text']);
@@ -56,10 +57,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             
             if (empty($error)) {
                 $stmt = $pdo->prepare("
-                    INSERT INTO banners (title, sub_title, caption, button_text, button_url, image, is_active, sort_order, created_at)
-                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, NOW())
+                    INSERT INTO banners (title, title_highlight, sub_title, caption, button_text, button_url, image, is_active, sort_order, created_at)
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, NOW())
                 ");
-                $stmt->execute([$title, $sub_title, $caption, $button_text, $button_url, $image, $is_active, $sort_order]);
+                $stmt->execute([$title, $title_highlight ?: null, $sub_title, $caption, $button_text, $button_url, $image, $is_active, $sort_order]);
 
                 bhcr_set_flash('admin_banners_form', 'success', 'Banner added successfully!');
                 header('Location: list.php');
@@ -107,6 +108,14 @@ include_once '../../includes/header.php';
                     <input type="text" class="form-control" id="title" name="title" 
                            value="<?php echo htmlspecialchars($_POST['title'] ?? ''); ?>" 
                            required placeholder="e.g., Together We Build Hope">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="title_highlight">Highlighted Text</label>
+                    <input type="text" class="form-control" id="title_highlight" name="title_highlight"
+                           value="<?php echo htmlspecialchars($_POST['title_highlight'] ?? ''); ?>"
+                           placeholder="e.g., Hope">
+                    <small class="form-text">This text appears in green. If it is part of the title, only that part is highlighted; otherwise it is added after the title.</small>
                 </div>
 
                 <div class="form-group">

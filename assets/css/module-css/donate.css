@@ -595,6 +595,33 @@
     z-index: -1;
 }
 
+.donate-two__text {
+    margin: 10px 0;
+    color: #666;
+    line-height: 30px;
+}
+
+.donate-two__list {
+    margin: 15px 0;
+}
+
+.donate-two__list li {
+    margin-bottom: 15px;
+    color: #1f2937;
+    font-size: 16px;
+}
+
+.donate-two__list li i {
+    color: var(--helpest-base);
+    margin-right: 10px;
+}
+
+.donate-two__bottom-text {
+    margin: 15px 0 30px;
+    font-weight: 500;
+    color: #444;
+}
+
 
 /*--------------------------------------------------------------
 # Donate Page Checkout
@@ -734,28 +761,33 @@
     box-shadow: 0 0 0 3px rgba(var(--helpest-base-rgb), 0.12);
 }
 
-.donate-page__card-footer {
+.checkout-wrapper.donate-page .donate-page__card-footer {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 20px;
+    gap: 12px;
     padding: 15px 40px;
     background: #f9f9f9;
     border-top: 1px solid #f0f0f0;
+    flex-wrap: nowrap;
 }
 
-.donate-page__trust-icons {
-    flex: 1;
+.checkout-wrapper.donate-page .donate-page__trust-icons {
+    flex: 0 1 auto;
     display: flex;
-    flex-wrap: wrap;
-    gap: 15px;
+    flex-wrap: nowrap;
+    gap: 8px;
     align-items: center;
+    max-width: calc(100% - 155px);
 }
 
-.donate-page__trust-icons img {
-    height: 24px;
+.checkout-wrapper.donate-page .donate-page__trust-icon {
+    display: block;
     width: auto;
+    max-width: 70px;
+    height: 22px;
     object-fit: contain;
+    flex-shrink: 0;
 }
 
 .donate-page__btn {
@@ -763,6 +795,7 @@
     cursor: pointer;
     border: none;
     background: transparent;
+    white-space: nowrap;
 }
 
 .donate-page__btn:disabled {
@@ -808,8 +841,19 @@
         margin-bottom: 5px;
     }
 
-    .donate-page__card-footer {
-        flex-wrap: wrap;
+    .checkout-wrapper.donate-page .donate-page__card-footer {
+        padding: 12px 20px;
+        gap: 10px;
+    }
+
+    .checkout-wrapper.donate-page .donate-page__trust-icons {
+        gap: 6px;
+        max-width: calc(100% - 140px);
+    }
+
+    .checkout-wrapper.donate-page .donate-page__trust-icon {
+        height: 18px;
+        max-width: 58px;
     }
 }
 

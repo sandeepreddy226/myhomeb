@@ -27,6 +27,7 @@ INSERT IGNORE INTO `admins` (`id`, `username`, `password`, `full_name`, `email`,
 CREATE TABLE IF NOT EXISTS `banners` (
   `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT,
   `title` varchar(255) NOT NULL,
+  `title_highlight` varchar(255) DEFAULT NULL,
   `sub_title` varchar(255) DEFAULT NULL,
   `caption` text,
   `button_text` varchar(100) DEFAULT NULL,
@@ -41,8 +42,10 @@ CREATE TABLE IF NOT EXISTS `banners` (
   KEY `idx_banners_sort_active` (`sort_order`, `is_active`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
-INSERT IGNORE INTO `banners` (`id`, `title`, `sub_title`, `caption`, `button_text`, `button_url`, `image`, `is_active`, `sort_order`, `created_at`) VALUES
-  (1, 'Together We Build Hope', 'People Helping People', 'Join us in supporting children, caring for the elderly, providing nutritious meals, and creating brighter futures through education, compassion, and community service.', 'Donate Now', 'donate.php', NULL, 1, 1, '2026-03-09 14:15:00');
+INSERT IGNORE INTO `banners` (`id`, `title`, `title_highlight`, `sub_title`, `caption`, `button_text`, `button_url`, `image`, `is_active`, `sort_order`, `created_at`) VALUES
+  (1, 'Together We Build Hope', 'Hope', 'People Helping People', 'Join us in supporting children, caring for the elderly, providing nutritious meals, and creating brighter futures through education, compassion, and community service.', 'Donate Now', 'donate.php', NULL, 1, 1, '2026-03-09 14:15:00'),
+  (2, 'Caring Hearts Changing Lives', 'Lives', 'Changing Lives Every Day', 'Every act of kindness creates lasting change. Together we provide care, education, food assistance, and hope to individuals and families in need.', 'Become a Volunteer', 'volunteer.php', NULL, 1, 2, '2026-03-09 14:16:00'),
+  (3, 'Inspire Hope Transform Lives', 'Lives', 'Together We Can Make a Difference', 'Your generosity helps provide shelter, food, education, and care for children and elderly people while strengthening communities through compassion and service.', 'Get Involved', 'contact.php', NULL, 1, 3, '2026-03-09 14:17:00');
 
 -- gallery images
 CREATE TABLE IF NOT EXISTS `gallery_images` (
@@ -436,3 +439,326 @@ INSERT IGNORE INTO `site_settings` (
   'My Home Organization, NGO Hyderabad, Charity Trust, Non Profit Organization, Elderly Care, Orphan Support, Food Distribution, Education Support',
   NOW()
 );
+
+-- ============================================================
+-- Upgrade queries for existing databases
+-- Safe to run multiple times on MySQL / MariaDB
+-- ============================================================
+
+SET @db_name = DATABASE();
+
+-- banners.title_highlight
+SET @banner_highlight_exists = (
+  SELECT COUNT(*)
+  FROM information_schema.COLUMNS
+  WHERE TABLE_SCHEMA = @db_name
+    AND TABLE_NAME = 'banners'
+    AND COLUMN_NAME = 'title_highlight'
+);
+SET @banner_highlight_sql = IF(
+  @banner_highlight_exists = 0,
+  'ALTER TABLE `banners` ADD COLUMN `title_highlight` varchar(255) DEFAULT NULL AFTER `title`',
+  'SELECT 1'
+);
+PREPARE banner_highlight_stmt FROM @banner_highlight_sql;
+EXECUTE banner_highlight_stmt;
+DEALLOCATE PREPARE banner_highlight_stmt;
+
+-- banners.sub_title
+SET @banner_subtitle_exists = (
+  SELECT COUNT(*)
+  FROM information_schema.COLUMNS
+  WHERE TABLE_SCHEMA = @db_name
+    AND TABLE_NAME = 'banners'
+    AND COLUMN_NAME = 'sub_title'
+);
+SET @banner_subtitle_sql = IF(
+  @banner_subtitle_exists = 0,
+  'ALTER TABLE `banners` ADD COLUMN `sub_title` varchar(255) DEFAULT NULL AFTER `title_highlight`',
+  'SELECT 1'
+);
+PREPARE banner_subtitle_stmt FROM @banner_subtitle_sql;
+EXECUTE banner_subtitle_stmt;
+DEALLOCATE PREPARE banner_subtitle_stmt;
+
+-- banners.created_by
+SET @banner_created_by_exists = (
+  SELECT COUNT(*)
+  FROM information_schema.COLUMNS
+  WHERE TABLE_SCHEMA = @db_name
+    AND TABLE_NAME = 'banners'
+    AND COLUMN_NAME = 'created_by'
+);
+SET @banner_created_by_sql = IF(
+  @banner_created_by_exists = 0,
+  'ALTER TABLE `banners` ADD COLUMN `created_by` int(10) UNSIGNED DEFAULT NULL AFTER `sort_order`',
+  'SELECT 1'
+);
+PREPARE banner_created_by_stmt FROM @banner_created_by_sql;
+EXECUTE banner_created_by_stmt;
+DEALLOCATE PREPARE banner_created_by_stmt;
+
+-- banners.updated_at
+SET @banner_updated_at_exists = (
+  SELECT COUNT(*)
+  FROM information_schema.COLUMNS
+  WHERE TABLE_SCHEMA = @db_name
+    AND TABLE_NAME = 'banners'
+    AND COLUMN_NAME = 'updated_at'
+);
+SET @banner_updated_at_sql = IF(
+  @banner_updated_at_exists = 0,
+  'ALTER TABLE `banners` ADD COLUMN `updated_at` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP AFTER `created_at`',
+  'SELECT 1'
+);
+PREPARE banner_updated_at_stmt FROM @banner_updated_at_sql;
+EXECUTE banner_updated_at_stmt;
+DEALLOCATE PREPARE banner_updated_at_stmt;
+
+-- gallery_images extra columns
+SET @gallery_title_exists = (
+  SELECT COUNT(*)
+  FROM information_schema.COLUMNS
+  WHERE TABLE_SCHEMA = @db_name
+    AND TABLE_NAME = 'gallery_images'
+    AND COLUMN_NAME = 'title'
+);
+SET @gallery_title_sql = IF(
+  @gallery_title_exists = 0,
+  'ALTER TABLE `gallery_images` ADD COLUMN `title` varchar(255) DEFAULT NULL AFTER `image_path`',
+  'SELECT 1'
+);
+PREPARE gallery_title_stmt FROM @gallery_title_sql;
+EXECUTE gallery_title_stmt;
+DEALLOCATE PREPARE gallery_title_stmt;
+
+SET @gallery_description_exists = (
+  SELECT COUNT(*)
+  FROM information_schema.COLUMNS
+  WHERE TABLE_SCHEMA = @db_name
+    AND TABLE_NAME = 'gallery_images'
+    AND COLUMN_NAME = 'description'
+);
+SET @gallery_description_sql = IF(
+  @gallery_description_exists = 0,
+  'ALTER TABLE `gallery_images` ADD COLUMN `description` text AFTER `title`',
+  'SELECT 1'
+);
+PREPARE gallery_description_stmt FROM @gallery_description_sql;
+EXECUTE gallery_description_stmt;
+DEALLOCATE PREPARE gallery_description_stmt;
+
+SET @gallery_category_exists = (
+  SELECT COUNT(*)
+  FROM information_schema.COLUMNS
+  WHERE TABLE_SCHEMA = @db_name
+    AND TABLE_NAME = 'gallery_images'
+    AND COLUMN_NAME = 'category'
+);
+SET @gallery_category_sql = IF(
+  @gallery_category_exists = 0,
+  'ALTER TABLE `gallery_images` ADD COLUMN `category` varchar(100) DEFAULT NULL AFTER `description`',
+  'SELECT 1'
+);
+PREPARE gallery_category_stmt FROM @gallery_category_sql;
+EXECUTE gallery_category_stmt;
+DEALLOCATE PREPARE gallery_category_stmt;
+
+SET @gallery_show_on_home_exists = (
+  SELECT COUNT(*)
+  FROM information_schema.COLUMNS
+  WHERE TABLE_SCHEMA = @db_name
+    AND TABLE_NAME = 'gallery_images'
+    AND COLUMN_NAME = 'show_on_home'
+);
+SET @gallery_show_on_home_sql = IF(
+  @gallery_show_on_home_exists = 0,
+  'ALTER TABLE `gallery_images` ADD COLUMN `show_on_home` tinyint(1) NOT NULL DEFAULT ''0'' AFTER `category`',
+  'SELECT 1'
+);
+PREPARE gallery_show_on_home_stmt FROM @gallery_show_on_home_sql;
+EXECUTE gallery_show_on_home_stmt;
+DEALLOCATE PREPARE gallery_show_on_home_stmt;
+
+SET @gallery_sort_order_exists = (
+  SELECT COUNT(*)
+  FROM information_schema.COLUMNS
+  WHERE TABLE_SCHEMA = @db_name
+    AND TABLE_NAME = 'gallery_images'
+    AND COLUMN_NAME = 'sort_order'
+);
+SET @gallery_sort_order_sql = IF(
+  @gallery_sort_order_exists = 0,
+  'ALTER TABLE `gallery_images` ADD COLUMN `sort_order` int(11) NOT NULL DEFAULT ''0'' AFTER `show_on_home`',
+  'SELECT 1'
+);
+PREPARE gallery_sort_order_stmt FROM @gallery_sort_order_sql;
+EXECUTE gallery_sort_order_stmt;
+DEALLOCATE PREPARE gallery_sort_order_stmt;
+
+-- donations Razorpay schema upgrade
+SET @donations_table_exists = (
+  SELECT COUNT(*)
+  FROM information_schema.TABLES
+  WHERE TABLE_SCHEMA = @db_name
+    AND TABLE_NAME = 'donations'
+);
+SET @donations_name_exists = (
+  SELECT COUNT(*)
+  FROM information_schema.COLUMNS
+  WHERE TABLE_SCHEMA = @db_name
+    AND TABLE_NAME = 'donations'
+    AND COLUMN_NAME = 'name'
+);
+SET @donations_donor_name_exists = (
+  SELECT COUNT(*)
+  FROM information_schema.COLUMNS
+  WHERE TABLE_SCHEMA = @db_name
+    AND TABLE_NAME = 'donations'
+    AND COLUMN_NAME = 'donor_name'
+);
+
+SET @donations_rename_name_sql = IF(
+  @donations_table_exists = 1 AND @donations_name_exists = 0 AND @donations_donor_name_exists = 1,
+  'ALTER TABLE `donations` CHANGE COLUMN `donor_name` `name` varchar(191) NOT NULL',
+  'SELECT 1'
+);
+PREPARE donations_rename_name_stmt FROM @donations_rename_name_sql;
+EXECUTE donations_rename_name_stmt;
+DEALLOCATE PREPARE donations_rename_name_stmt;
+
+SET @donations_email_exists = (
+  SELECT COUNT(*)
+  FROM information_schema.COLUMNS
+  WHERE TABLE_SCHEMA = @db_name
+    AND TABLE_NAME = 'donations'
+    AND COLUMN_NAME = 'email'
+);
+SET @donations_donor_email_exists = (
+  SELECT COUNT(*)
+  FROM information_schema.COLUMNS
+  WHERE TABLE_SCHEMA = @db_name
+    AND TABLE_NAME = 'donations'
+    AND COLUMN_NAME = 'donor_email'
+);
+SET @donations_rename_email_sql = IF(
+  @donations_table_exists = 1 AND @donations_email_exists = 0 AND @donations_donor_email_exists = 1,
+  'ALTER TABLE `donations` CHANGE COLUMN `donor_email` `email` varchar(191) NOT NULL',
+  'SELECT 1'
+);
+PREPARE donations_rename_email_stmt FROM @donations_rename_email_sql;
+EXECUTE donations_rename_email_stmt;
+DEALLOCATE PREPARE donations_rename_email_stmt;
+
+SET @donations_phone_exists = (
+  SELECT COUNT(*)
+  FROM information_schema.COLUMNS
+  WHERE TABLE_SCHEMA = @db_name
+    AND TABLE_NAME = 'donations'
+    AND COLUMN_NAME = 'phone'
+);
+SET @donations_add_phone_sql = IF(
+  @donations_table_exists = 1 AND @donations_phone_exists = 0,
+  'ALTER TABLE `donations` ADD COLUMN `phone` varchar(50) DEFAULT NULL AFTER `email`',
+  'SELECT 1'
+);
+PREPARE donations_add_phone_stmt FROM @donations_add_phone_sql;
+EXECUTE donations_add_phone_stmt;
+DEALLOCATE PREPARE donations_add_phone_stmt;
+
+SET @donations_razorpay_order_exists = (
+  SELECT COUNT(*)
+  FROM information_schema.COLUMNS
+  WHERE TABLE_SCHEMA = @db_name
+    AND TABLE_NAME = 'donations'
+    AND COLUMN_NAME = 'razorpay_order_id'
+);
+SET @donations_add_razorpay_order_sql = IF(
+  @donations_table_exists = 1 AND @donations_razorpay_order_exists = 0,
+  'ALTER TABLE `donations` ADD COLUMN `razorpay_order_id` varchar(191) DEFAULT NULL AFTER `amount`',
+  'SELECT 1'
+);
+PREPARE donations_add_razorpay_order_stmt FROM @donations_add_razorpay_order_sql;
+EXECUTE donations_add_razorpay_order_stmt;
+DEALLOCATE PREPARE donations_add_razorpay_order_stmt;
+
+SET @donations_razorpay_payment_exists = (
+  SELECT COUNT(*)
+  FROM information_schema.COLUMNS
+  WHERE TABLE_SCHEMA = @db_name
+    AND TABLE_NAME = 'donations'
+    AND COLUMN_NAME = 'razorpay_payment_id'
+);
+SET @donations_add_razorpay_payment_sql = IF(
+  @donations_table_exists = 1 AND @donations_razorpay_payment_exists = 0,
+  'ALTER TABLE `donations` ADD COLUMN `razorpay_payment_id` varchar(191) DEFAULT NULL AFTER `razorpay_order_id`',
+  'SELECT 1'
+);
+PREPARE donations_add_razorpay_payment_stmt FROM @donations_add_razorpay_payment_sql;
+EXECUTE donations_add_razorpay_payment_stmt;
+DEALLOCATE PREPARE donations_add_razorpay_payment_stmt;
+
+SET @donations_razorpay_signature_exists = (
+  SELECT COUNT(*)
+  FROM information_schema.COLUMNS
+  WHERE TABLE_SCHEMA = @db_name
+    AND TABLE_NAME = 'donations'
+    AND COLUMN_NAME = 'razorpay_signature'
+);
+SET @donations_add_razorpay_signature_sql = IF(
+  @donations_table_exists = 1 AND @donations_razorpay_signature_exists = 0,
+  'ALTER TABLE `donations` ADD COLUMN `razorpay_signature` varchar(255) DEFAULT NULL AFTER `razorpay_payment_id`',
+  'SELECT 1'
+);
+PREPARE donations_add_razorpay_signature_stmt FROM @donations_add_razorpay_signature_sql;
+EXECUTE donations_add_razorpay_signature_stmt;
+DEALLOCATE PREPARE donations_add_razorpay_signature_stmt;
+
+SET @donations_status_exists = (
+  SELECT COUNT(*)
+  FROM information_schema.COLUMNS
+  WHERE TABLE_SCHEMA = @db_name
+    AND TABLE_NAME = 'donations'
+    AND COLUMN_NAME = 'status'
+);
+SET @donations_status_sql = IF(
+  @donations_table_exists = 1 AND @donations_status_exists = 0,
+  'ALTER TABLE `donations` ADD COLUMN `status` enum(''pending'',''success'',''failed'') NOT NULL DEFAULT ''pending'' AFTER `razorpay_signature`',
+  'SELECT 1'
+);
+PREPARE donations_status_stmt FROM @donations_status_sql;
+EXECUTE donations_status_stmt;
+DEALLOCATE PREPARE donations_status_stmt;
+
+SET @donations_is_read_exists = (
+  SELECT COUNT(*)
+  FROM information_schema.COLUMNS
+  WHERE TABLE_SCHEMA = @db_name
+    AND TABLE_NAME = 'donations'
+    AND COLUMN_NAME = 'is_read'
+);
+SET @donations_add_is_read_sql = IF(
+  @donations_table_exists = 1 AND @donations_is_read_exists = 0,
+  'ALTER TABLE `donations` ADD COLUMN `is_read` tinyint(1) NOT NULL DEFAULT ''0'' AFTER `status`',
+  'SELECT 1'
+);
+PREPARE donations_add_is_read_stmt FROM @donations_add_is_read_sql;
+EXECUTE donations_add_is_read_stmt;
+DEALLOCATE PREPARE donations_add_is_read_stmt;
+
+UPDATE `donations`
+SET `status` = 'success'
+WHERE `status` IS NULL
+   OR `status` = ''
+   OR (`status` = 'pending' AND `razorpay_payment_id` IS NOT NULL AND `razorpay_payment_id` <> '');
+
+-- seed / fix banner highlight values
+UPDATE `banners`
+SET `title_highlight` = 'Hope'
+WHERE `id` = 1
+  AND `title` = 'Together We Build Hope'
+  AND (`title_highlight` IS NULL OR `title_highlight` = '');
+
+INSERT IGNORE INTO `banners` (`id`, `title`, `title_highlight`, `sub_title`, `caption`, `button_text`, `button_url`, `image`, `is_active`, `sort_order`, `created_at`) VALUES
+  (2, 'Caring Hearts Changing Lives', 'Lives', 'Changing Lives Every Day', 'Every act of kindness creates lasting change. Together we provide care, education, food assistance, and hope to individuals and families in need.', 'Become a Volunteer', 'volunteer.php', NULL, 1, 2, '2026-03-09 14:16:00'),
+  (3, 'Inspire Hope Transform Lives', 'Lives', 'Together We Can Make a Difference', 'Your generosity helps provide shelter, food, education, and care for children and elderly people while strengthening communities through compassion and service.', 'Get Involved', 'contact.php', NULL, 1, 3, '2026-03-09 14:17:00');

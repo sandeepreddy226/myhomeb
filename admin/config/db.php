@@ -16,6 +16,11 @@ try {
     $pdo = new PDO("mysql:host=" . DB_HOST . ";dbname=" . DB_NAME . ";charset=utf8mb4", DB_USER, DB_PASS);
     $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
     $pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
+
+    $bannerHighlightColumn = $pdo->query("SHOW COLUMNS FROM `banners` LIKE 'title_highlight'")->fetch();
+    if (!$bannerHighlightColumn) {
+        $pdo->exec("ALTER TABLE `banners` ADD COLUMN `title_highlight` varchar(255) DEFAULT NULL AFTER `title`");
+    }
 } catch (PDOException $e) {
     http_response_code(500);
     exit("Database connection failed: " . $e->getMessage());

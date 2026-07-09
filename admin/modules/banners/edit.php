@@ -27,6 +27,7 @@ try {
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     try {
         $title = trim($_POST['title']);
+        $title_highlight = trim($_POST['title_highlight'] ?? '');
         $sub_title = trim($_POST['sub_title']);
         $caption = trim($_POST['caption']);
         $button_text = trim($_POST['button_text']);
@@ -79,11 +80,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if (empty($error)) {
                 $stmt = $pdo->prepare("
                     UPDATE banners 
-                    SET title = ?, sub_title = ?, caption = ?, button_text = ?, button_url = ?, 
+                    SET title = ?, title_highlight = ?, sub_title = ?, caption = ?, button_text = ?, button_url = ?, 
                         image = ?, sort_order = ?, is_active = ?
                     WHERE id = ?
                 ");
-                $stmt->execute([$title, $sub_title, $caption, $button_text, $button_url, $image, $sort_order, $is_active, $id]);
+                $stmt->execute([$title, $title_highlight ?: null, $sub_title, $caption, $button_text, $button_url, $image, $sort_order, $is_active, $id]);
 
                 bhcr_set_flash('admin_banners_form', 'success', 'Banner updated successfully!');
                 header('Location: edit.php?id=' . $id);
@@ -130,6 +131,14 @@ include_once '../../includes/header.php';
                     <label class="form-label" for="title">Banner Title *</label>
                     <input type="text" class="form-control" id="title" name="title" 
                            value="<?php echo htmlspecialchars($banner['title']); ?>" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="title_highlight">Highlighted Text</label>
+                    <input type="text" class="form-control" id="title_highlight" name="title_highlight"
+                           value="<?php echo htmlspecialchars($banner['title_highlight'] ?? ''); ?>"
+                           placeholder="e.g., Hope">
+                    <small class="form-text">This text appears in green. If it is part of the title, only that part is highlighted; otherwise it is added after the title.</small>
                 </div>
 
                 <div class="form-group">

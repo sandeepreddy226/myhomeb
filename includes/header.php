@@ -143,6 +143,7 @@ $siteSocialLinks = mh_social_links();
     <!-- Template Styles -->
     <link rel="stylesheet" href="assets/css/style.css" />
     <link rel="stylesheet" href="assets/css/responsive.css" />
+    <link rel="stylesheet" href="assets/css/site-responsive.css" />
 <!-- Organization Schema -->
 <script type="application/ld+json">
 {
@@ -289,8 +290,7 @@ $siteSocialLinks = mh_social_links();
                     <div class="main-menu-three__wrapper-inner">
                         <div class="main-menu-three__left">
                             <div class="main-menu-three__logo">
-                                <a href="index.php"><img src="<?php echo mh_esc($siteLogo); ?>" alt="<?php echo mh_esc($siteName); ?>"
-                                        style="height: auto;width:200px;"></a>
+                                <a href="index.php"><img src="<?php echo mh_esc($siteLogo); ?>" alt="<?php echo mh_esc($siteName); ?>" class="site-logo-img"></a>
                             </div>
                         </div>
                         <div class="main-menu-three__main-menu-box">

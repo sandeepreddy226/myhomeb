@@ -13,6 +13,43 @@ if (!function_exists('mh_esc')) {
     }
 }
 
+if (!function_exists('mh_hero_title_html')) {
+    function mh_hero_title_html(?string $title, ?string $highlight = null): string
+    {
+        $title = trim((string) $title);
+        $highlight = trim((string) $highlight);
+
+        if ($title === '' && $highlight === '') {
+            return '';
+        }
+
+        if ($highlight === '') {
+            return mh_esc($title);
+        }
+
+        if ($title !== '') {
+            $pos = function_exists('mb_stripos')
+                ? mb_stripos($title, $highlight)
+                : stripos($title, $highlight);
+
+            if ($pos !== false) {
+                $length = function_exists('mb_strlen') ? mb_strlen($highlight) : strlen($highlight);
+                $before = function_exists('mb_substr') ? mb_substr($title, 0, $pos) : substr($title, 0, $pos);
+                $matched = function_exists('mb_substr') ? mb_substr($title, $pos, $length) : substr($title, $pos, $length);
+                $after = function_exists('mb_substr') ? mb_substr($title, $pos + $length) : substr($title, $pos + $length);
+
+                return mh_esc($before) . '<span>' . mh_esc($matched) . '</span>' . mh_esc($after);
+            }
+        }
+
+        if ($title === '') {
+            return '<span>' . mh_esc($highlight) . '</span>';
+        }
+
+        return mh_esc($title) . ' <span>' . mh_esc($highlight) . '</span>';
+    }
+}
+
 if (!function_exists('mh_excerpt')) {
     function mh_excerpt(?string $text, int $limit = 130): string
     {

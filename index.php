@@ -12,6 +12,7 @@ if (empty($homeBanners)) {
     $homeBanners = [
         [
             'title' => 'Together We Build Hope',
+            'title_highlight' => 'Hope',
             'sub_title' => 'People Helping People',
             'caption' => 'Join us in supporting children, caring for the elderly, providing nutritious meals, and creating brighter futures through education, compassion, and community service.',
             'button_text' => 'Donate Now',
@@ -20,6 +21,7 @@ if (empty($homeBanners)) {
         ],
         [
             'title' => 'Caring Hearts Changing Lives',
+            'title_highlight' => 'Lives',
             'sub_title' => 'Changing Lives Every Day',
             'caption' => 'Every act of kindness creates lasting change. Together we provide care, education, food assistance, and hope to individuals and families in need.',
             'button_text' => 'Become a Volunteer',
@@ -28,6 +30,7 @@ if (empty($homeBanners)) {
         ],
         [
             'title' => 'Inspire Hope Transform Lives',
+            'title_highlight' => 'Lives',
             'sub_title' => 'Together We Can Make a Difference',
             'caption' => 'Your generosity helps provide shelter, food, education, and care for children and elderly people while strengthening communities through compassion and service.',
             'button_text' => 'Get Involved',
@@ -81,15 +84,7 @@ $testimonials = mh_fetch_all(
                     <?php endif; ?>
 
                     <h2 class="main-slider-two__title">
-                        <?php 
-                        $title = $banner['title'] ?? 'Together We Build Hope';
-                        $title_parts = explode(' ', $title, 2);
-                        if (count($title_parts) > 1) {
-                            echo $title_parts[0] . ' <span>' . $title_parts[1] . '</span>';
-                        } else {
-                            echo $title;
-                        }
-                        ?>
+                        <?php echo mh_hero_title_html($banner['title'] ?? '', $banner['title_highlight'] ?? ''); ?>
                     </h2>
 
                     <?php if (!empty($banner['caption'])): ?>
@@ -221,7 +216,7 @@ $testimonials = mh_fetch_all(
 
 
 <!-- Events Section -->
-<section class="causes-one mt-5">
+<section class="causes-one">
     <div class="causes-one__shape-1 float-bob-y">
         <img src="assets/images/shapes/causes-one-shape-1.png" alt="">
     </div>
@@ -592,34 +587,6 @@ $testimonials = mh_fetch_all(
                             </span>
                         </a>
                     </div>
-                    <style>
-                        .donate-two__text {
-                            margin: 10px 0;
-                            color: #666;
-                            line-height: 30px;
-                        }
-
-                        .donate-two__list {
-                            margin: 15px 0;
-                        }
-
-                        .donate-two__list li {
-                            margin-bottom: 15px;
-                            color: #1f2937;
-                            font-size: 16px;
-                        }
-
-                        .donate-two__list li i {
-                            color: var(--helpest-base);
-                            margin-right: 10px;
-                        }
-
-                        .donate-two__bottom-text {
-                            margin: 15px 0 30px;
-                            font-weight: 500;
-                            color: #444;
-                        }
-                    </style>
                 </div>
             </div>
         </div>
