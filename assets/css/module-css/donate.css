@@ -596,7 +596,222 @@
 }
 
 
+/*--------------------------------------------------------------
+# Donate Page Checkout
+--------------------------------------------------------------*/
+.checkout-wrapper.donate-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    background-color: #ffffff;
+    overflow: hidden;
+    padding: 20px 0 20px;
+}
 
+.checkout-wrapper.donate-page::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 25%;
+    height: 100%;
+    background-color: #f1f1f1;
+    background-image: url('https://www.transparenttextures.com/patterns/cubes.png');
+    z-index: 1;
+}
+
+.donate-page .checkout-container {
+    max-width: 1100px;
+    width: 90%;
+    margin: 0 auto;
+    display: flex;
+    position: relative;
+    z-index: 2;
+    padding: 20px 0;
+    gap: 40px;
+    align-items: center;
+}
+
+.donate-page__left {
+    flex: 1.2;
+    padding-right: 50px;
+}
+
+.donate-page__title {
+    font-size: 32px;
+    font-weight: 700;
+    margin: 0;
+    color: #333;
+    font-family: var(--helpest-font-two);
+}
+
+.donate-page__accent {
+    width: 35px;
+    height: 4px;
+    background: var(--helpest-base);
+    margin: 15px 0 25px;
+}
+
+.donate-page__info {
+    color: #666;
+    line-height: 1.8;
+    font-size: 16px;
+   
+    max-width: 600px;
+}
+
+.donate-page__image-box {
+    background: #fdfdfd;
+    padding: 20px 0;
+}
+
+.donate-page__image-box img {
+    max-width: 100%;
+    display: block;
+    height: auto;
+}
+
+.donate-page__card-wrap {
+    flex: 0.8;
+    display: flex;
+    align-items: center;
+    min-width: 400px;
+}
+
+.donate-page__card {
+    background: #fff;
+    width: 100%;
+    border-radius: 12px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+
+.donate-page__card-content {
+    padding: 40px 40px 0;
+}
+
+.donate-page__card-title {
+    font-size: 22px;
+    font-weight: 600;
+    color: #333;
+    margin: 0;
+    font-family: var(--helpest-font-two);
+}
+
+.donate-page__form-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+    gap: 15px;
+}
+
+.donate-page__form-row:last-child {
+    margin-bottom: 10px;
+}
+
+.donate-page__form-row label {
+    flex: 0 0 130px;
+    font-size: 14px;
+    color: #555;
+    font-weight: 500;
+}
+
+.donate-page__form-row input {
+    flex: 1;
+    border: 1px solid #eeeeee;
+    border-radius: 8px;
+    padding: 12px 15px;
+    font-size: 14px;
+    background: #f9f9f9;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.donate-page__form-row input:focus {
+    border-color: var(--helpest-base);
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(var(--helpest-base-rgb), 0.12);
+}
+
+.donate-page__card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 15px 40px;
+    background: #f9f9f9;
+    border-top: 1px solid #f0f0f0;
+}
+
+.donate-page__trust-icons {
+    flex: 1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    align-items: center;
+}
+
+.donate-page__trust-icons img {
+    height: 24px;
+    width: auto;
+    object-fit: contain;
+}
+
+.donate-page__btn {
+    flex-shrink: 0;
+    cursor: pointer;
+    border: none;
+    background: transparent;
+}
+
+.donate-page__btn:disabled {
+    opacity: 0.75;
+    cursor: not-allowed;
+}
+
+.donate-page input[type=number]::-webkit-inner-spin-button,
+.donate-page input[type=number]::-webkit-outer-spin-button {
+    opacity: 1;
+}
+
+@media (max-width: 991px) {
+    .checkout-wrapper.donate-page {
+        padding: 100px 0 50px;
+    }
+
+    .checkout-wrapper.donate-page::after {
+        display: none;
+    }
+
+    .donate-page .checkout-container {
+        flex-direction: column;
+        padding: 30px 0;
+    }
+
+    .donate-page__left {
+        padding-right: 0;
+        margin-bottom: 30px;
+    }
+
+    .donate-page__card-wrap {
+        min-width: 100%;
+    }
+
+    .donate-page__form-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .donate-page__form-row label {
+        flex: auto;
+        margin-bottom: 5px;
+    }
+
+    .donate-page__card-footer {
+        flex-wrap: wrap;
+    }
+}
 
 /*--------------------------------------------------------------
 # End
